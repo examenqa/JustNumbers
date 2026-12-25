@@ -167,10 +167,8 @@ void main() {
             ..where((c) => c.id.equals(categories[2].id)))
           .write(const CategoriesCompanion(hidden: Value(true)));
       final report = await f.reader.reportSummary(ReportRange.all, now);
-      expect(report.expensesByDisplayName, {
-        'Same name': 300,
-        'Uncategorised': 300,
-      });
+      // A hidden category still labels the entries that use it.
+      expect(report.expensesByDisplayName, {'Same name': 600});
       expect(await f.reader.budgetSpending(now, now), {
         categories[0].id: 100,
         categories[1].id: 200,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' hide Category;
 
 import '../core/money.dart';
+import '../core/reminders.dart';
 import '../data/database.dart';
 import '../data/ledger_read_models.dart';
 import '../data/ledger_reader.dart';
@@ -17,6 +18,8 @@ final class AppController extends ChangeNotifier {
     LedgerReader? reader,
   }) : _clock = clock ?? DateTime.now,
        _reader = reader ?? SqlLedgerReader(database);
+
+  static const automaticSyncKey = 'automatic_sync_enabled';
 
   final AppDatabase database;
   final DateTime Function() _clock;
@@ -34,7 +37,18 @@ final class AppController extends ChangeNotifier {
   DateTime get currentTime => _clock();
 
   List<Account> accounts = const [];
+
+  /// Categories offered for new entries.
   List<Category> categories = const [];
+
+  /// Every category, including hidden ones.
+  List<Category> allCategories = const [];
+
+  /// Choices and pairing state that belong to this device, not the ledger.
+  ReminderSettings reminderSettings = const ReminderSettings();
+  bool entryRecordedToday = false;
+  bool automaticSync = false;
+  bool hasTrustedDevice = false;
   List<RecurringTemplate> recurring = const [];
   List<Loan> loans = const [];
   List<PlanningItem> planning = const [];
@@ -139,6 +153,18 @@ final class AppController extends ChangeNotifier {
       if (_databaseClosed) return;
       final next = await readLedger((reader) => reader.reloadSnapshot(asOf));
       if (_databaseClosed || request != generation) return;
+      final local = await readLedger(
+        (_) async => (
+          categories: await database.getAllCategories(),
+          reminders: ReminderSettings.decode(
+            await database.getSetting(ReminderSettings.settingKey),
+          ),
+          recordedToday: await database.hasEntryRecordedOn(asOf),
+          automaticSync: await database.getSetting(automaticSyncKey) == 'true',
+          devices: await database.getTrustedDevices(),
+        ),
+      );
+      if (_databaseClosed || request != generation) return;
       _snapshot = next;
       _snapshotAsOf = asOf;
       accounts = next.accounts;
@@ -146,6 +172,11 @@ final class AppController extends ChangeNotifier {
       loans = next.loans;
       planning = next.planning;
       categories = next.categories;
+      allCategories = local.categories;
+      reminderSettings = local.reminders;
+      entryRecordedToday = local.recordedToday;
+      automaticSync = local.automaticSync;
+      hasTrustedDevice = local.devices.any((d) => d.trustStatus == 'trusted');
       error = null;
     } catch (exception) {
       if (!_databaseClosed && request == generation) {
@@ -390,8 +421,35 @@ final class AppController extends ChangeNotifier {
       'Archived account';
 
   String categoryName(String? id) =>
-      categories.where((category) => category.id == id).firstOrNull?.name ??
+      allCategories.where((category) => category.id == id).firstOrNull?.name ??
       'Uncategorised';
+
+  /// Choices for a form, keeping [selectedId] available even if it is hidden.
+  List<Category> categoryChoices(String kind, {String? selectedId}) => [
+    for (final category in allCategories)
+      if (category.kind == kind &&
+          (!category.hidden || category.id == selectedId))
+        category,
+  ];
+
+  Future<void> saveReminderSettings(ReminderSettings settings) async {
+    await database.setSetting(ReminderSettings.settingKey, settings.encode());
+    await reload();
+  }
+
+  Future<void> saveCategory({
+    String? id,
+    required String kind,
+    required String name,
+  }) async {
+    await database.saveCategory(id: id, kind: kind, name: name);
+    await reload();
+  }
+
+  Future<void> setCategoryHidden(String id, bool hidden) async {
+    await database.setCategoryHidden(id, hidden);
+    await reload();
+  }
 
   Future<void> closeDatabase() => _databaseClosing ??= _closeDatabase();
 
@@ -409,6 +467,7 @@ final class AppController extends ChangeNotifier {
     final readsDrained = _reads.close();
     accounts = const [];
     categories = const [];
+    allCategories = const [];
     recurring = const [];
     loans = const [];
     planning = const [];

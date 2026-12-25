@@ -140,7 +140,7 @@ class HomePage extends StatelessWidget {
                 value: Money(facts.differenceMinor).format(),
                 note: 'Income − expenses',
                 icon: Icons.compare_arrows_rounded,
-                color: facts.differenceMinor < 0 ? clay : forest,
+                color: forest,
                 compact: compactEmptyDashboard,
               );
               final metrics = Column(

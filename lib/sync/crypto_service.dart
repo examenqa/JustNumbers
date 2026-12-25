@@ -139,8 +139,11 @@ final class PairingOffer {
     required this.signingPublicKey,
     required this.exchangePublicKey,
     required this.ephemeralPublicKey,
+    this.alternateHosts = const [],
   });
 
+  /// Other addresses of the same device, tried in order when [host] fails.
+  final List<String> alternateHosts;
   final int protocolVersion;
   final String ledgerId;
   final String deviceId;
@@ -154,6 +157,8 @@ final class PairingOffer {
   final List<int> exchangePublicKey;
   final List<int> ephemeralPublicKey;
 
+  static const maxAlternateHosts = 3;
+
   Map<String, Object?> toJson() => {
     'kind': 'justnumbers-pair-v1',
     'protocolVersion': protocolVersion,
@@ -163,6 +168,7 @@ final class PairingOffer {
     'deviceName': deviceName,
     'deviceType': deviceType,
     'host': host,
+    if (alternateHosts.isNotEmpty) 'alternateHosts': alternateHosts,
     'port': port,
     'expiresAt': expiresAt.toUtc().toIso8601String(),
     'nonce': base64Encode(nonce),
@@ -203,8 +209,12 @@ final class PairingOffer {
       signingPublicKey: base64Decode(json['signingPublicKey'] as String),
       exchangePublicKey: base64Decode(json['exchangePublicKey'] as String),
       ephemeralPublicKey: base64Decode(json['ephemeralPublicKey'] as String),
+      alternateHosts: List<String>.unmodifiable(
+        json['alternateHosts'] as List? ?? const [],
+      ),
     );
     if (offer.ledgerId.isEmpty ||
+        offer.alternateHosts.length > maxAlternateHosts ||
         offer.deviceId.isEmpty ||
         offer.port < 1 ||
         offer.port > 65535 ||
@@ -237,6 +247,7 @@ abstract final class SyncCryptography {
     required String deviceName,
     required String deviceType,
     required String host,
+    List<String> alternateHosts = const [],
     required int port,
     DateTime? now,
   }) async {
@@ -250,6 +261,7 @@ abstract final class SyncCryptography {
         deviceName: deviceName,
         deviceType: deviceType,
         host: host,
+        alternateHosts: alternateHosts,
         port: port,
         expiresAt: (now ?? DateTime.now()).toUtc().add(
           const Duration(minutes: 3),
@@ -308,9 +320,8 @@ abstract final class SyncCryptography {
     final ephemeralPublic = await ephemeral.extractPublicKey();
     final session =
         sessionId ??
-        base64UrlEncode(
-          SecretKeyData.random(length: 18).bytes,
-        ).replaceAll('=', '');
+        base64UrlEncode(SecretKeyData.random(length: 18).bytes)
+            .replaceAll('=', '');
     final header = <String, Object?>{
       'format': 'justnumbers-finance-sync-v1',
       'protocolVersion': 1,

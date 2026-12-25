@@ -60,9 +60,10 @@ Future<void> showRecurringDialog(
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setLocalState) {
-        final categories = controller.categories
-            .where((item) => item.kind == kind)
-            .toList();
+        final categories = controller.categoryChoices(
+          kind,
+          selectedId: template?.categoryId,
+        );
         return AlertDialog(
           title: Text(
             template == null ? 'Add recurring entry' : 'Edit recurring entry',

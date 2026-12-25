@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:cryptography/cryptography.dart';
+
 import '../data/database.dart';
 import 'crypto_service.dart';
 import 'framed_connection.dart';
+import 'local_addresses.dart';
 import 'models.dart';
 
 final class PairingCandidate {
@@ -347,12 +350,14 @@ final class PairingService {
     required String deviceType,
     InternetAddress? bindAddress,
     String? advertisedAddress,
+    List<String> alternateAddresses = const [],
   }) => track(
     () => _host(
       deviceName: deviceName,
       deviceType: deviceType,
       bindAddress: bindAddress,
       advertisedAddress: advertisedAddress,
+      alternateAddresses: alternateAddresses,
     ),
   );
 
@@ -361,9 +366,15 @@ final class PairingService {
     required String deviceType,
     InternetAddress? bindAddress,
     String? advertisedAddress,
+    List<String> alternateAddresses = const [],
   }) async {
     checkActive(clock().add(const Duration(minutes: 3)));
-    final address = advertisedAddress ?? await _localIpv4();
+    final addresses = advertisedAddress == null
+        ? await localIpv4Addresses()
+        : [advertisedAddress, ...alternateAddresses];
+    if (addresses.isEmpty) {
+      throw StateError('No local Wi-Fi or Ethernet address is available.');
+    }
     final deviceId = await database.ensureDevice();
     final ledgerId = await database.ensureLedgerId();
     final identity = await identityStore.loadOrCreate(deviceId);
@@ -377,7 +388,11 @@ final class PairingService {
         ledgerId: ledgerId,
         deviceName: deviceName,
         deviceType: deviceType,
-        host: address,
+        host: addresses.first,
+        alternateHosts: addresses
+            .skip(1)
+            .take(PairingOffer.maxAlternateHosts)
+            .toList(),
         port: server.port,
         now: clock(),
       );
@@ -441,11 +456,7 @@ final class PairingService {
       keyPair: identity.signingKeyPair,
     );
     final connection = FramedConnection(
-      await Socket.connect(
-        offer.host,
-        offer.port,
-        timeout: const Duration(seconds: 8),
-      ),
+      await _connect(offer),
       maxFrameBytes: 16384,
       timeout: offer.expiresAt.difference(clock().toUtc()),
     );
@@ -489,6 +500,25 @@ final class PairingService {
       await connection.close();
       rethrow;
     }
+  }
+
+  Future<Socket> _connect(PairingOffer offer) async {
+    final hosts = [offer.host, ...offer.alternateHosts];
+    for (final host in hosts) {
+      try {
+        return await Socket.connect(
+          host,
+          offer.port,
+          timeout: Duration(seconds: hosts.length == 1 ? 8 : 4),
+        );
+      } on SocketException {
+        checkActive(offer.expiresAt);
+      }
+    }
+    throw StateError(
+      'The other device could not be reached. Check that both are on the same '
+      'Wi-Fi and that its firewall allows JustNumbers on private networks.',
+    );
   }
 
   Future<void> checkCanJoin(String ledgerId) async {
@@ -593,19 +623,5 @@ final class PairingService {
       ..._joins.toList().map((j) => j.close()),
     ]);
     await Future.wait(_tasks.toList());
-  }
-
-  Future<String> _localIpv4() async {
-    for (final interface in await NetworkInterface.list(
-      type: InternetAddressType.IPv4,
-      includeLoopback: false,
-    )) {
-      for (final address in interface.addresses) {
-        if (!address.isLoopback && !address.address.startsWith('169.254.')) {
-          return address.address;
-        }
-      }
-    }
-    throw StateError('No local Wi-Fi or Ethernet address is available.');
   }
 }

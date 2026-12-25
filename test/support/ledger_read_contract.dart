@@ -46,7 +46,7 @@ final class LedgerReadContract {
     const posted =
         "e.deleted_at IS NULL AND e.status='cleared' AND e.occurred_at < ?";
     const categoryJoin =
-        "LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL AND c.hidden=0 AND c.status='active' AND c.kind IN ('income','expense')";
+        "LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL AND c.status='active' AND c.kind IN ('income','expense')";
     for (final range in ['', ' AND e.occurred_at >= ? AND e.occurred_at < ?']) {
       final filter = "$posted AND e.kind<>'transfer'$range";
       allow(
@@ -75,7 +75,7 @@ final class LedgerReadContract {
       accounts,
     );
     const pageSource =
-        "FROM ledger_entries e LEFT JOIN accounts a ON a.id=e.account_id AND a.deleted_at IS NULL AND a.status='active' LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL AND c.hidden=0 AND c.status='active' AND c.kind IN ('income','expense') WHERE e.deleted_at IS NULL AND (?='all' OR e.kind=?) AND (?='' OR instr(jn_lower(e.description),?)>0 OR instr(jn_lower(coalesce(a.name,'Archived account')),?)>0 OR instr(jn_lower(coalesce(c.name,'Uncategorised')),?)>0)";
+        "FROM ledger_entries e LEFT JOIN accounts a ON a.id=e.account_id AND a.deleted_at IS NULL AND a.status='active' LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL AND c.status='active' AND c.kind IN ('income','expense') WHERE e.deleted_at IS NULL AND (?='all' OR e.kind=?) AND (?='' OR instr(jn_lower(e.description),?)>0 OR instr(jn_lower(coalesce(a.name,'Archived account')),?)>0 OR instr(jn_lower(coalesce(c.name,'Uncategorised')),?)>0)";
     allow('SELECT COUNT(*) AS n $pageSource', 1);
     allow(
       'SELECT e.* $pageSource ORDER BY e.occurred_at DESC,e.id DESC LIMIT 50 OFFSET ?',
@@ -84,6 +84,10 @@ final class LedgerReadContract {
     allow(
       'SELECT * FROM ledger_entries WHERE deleted_at IS NULL ORDER BY occurred_at DESC,id DESC LIMIT 7',
       7,
+    );
+    allow(
+      "SELECT EXISTS(SELECT 1 FROM ledger_entries WHERE deleted_at IS NULL AND status='cleared' AND ((occurred_at>=? AND occurred_at<?) OR (created_at>=? AND created_at<?))) AS present",
+      1,
     );
     // Drift generates these predicates and literal limits; PK lookups are bounded
     // by schema uniqueness, not by getSingle() or the number of fixture records.
