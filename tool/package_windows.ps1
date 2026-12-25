@@ -8,7 +8,7 @@ $taskRelease = Join-Path $taskRoot 'build/windows/x64/runner/Release'
 $taskNames = @('justnumbers.exe', 'flutter_windows.dll', 'sqlcipher.dll',
     'flutter_secure_storage_windows_plugin.dll', 'local_auth_windows_plugin.dll',
     'flutter_local_notifications_windows.dll',
-    'native_assets.json', 'data')
+    'data')
 $taskInputs = @($taskNames | ForEach-Object {
     $taskPath = Join-Path $taskRelease $_
     if (-not (Test-Path -LiteralPath $taskPath)) { throw "Missing Windows build output: $_" }
