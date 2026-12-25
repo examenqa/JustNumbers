@@ -1,0 +1,280 @@
+{
+  "label": "jit-legacy-100000",
+  "size": 100000,
+  "mode": "legacy",
+  "environment": "Windows Flutter test JIT/debug",
+  "connection": "production-style background isolate",
+  "processId": 3084,
+  "startedAtUtc": "2026-09-22T16:28:13.212487Z",
+  "acceptedSourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build/startup-integrity-fixtures\\jit-legacy-100000\\ledger.sqlite",
+  "previous": null,
+  "correctnessPassed": true,
+  "schema": 4,
+  "before": {
+    "accounts": {
+      "n": 201,
+      "missing": 201,
+      "empty_vectors": 201,
+      "deleted": 0
+    },
+    "categories": {
+      "n": 201,
+      "missing": 201,
+      "empty_vectors": 201,
+      "deleted": 0
+    },
+    "ledger_entries": {
+      "n": 100000,
+      "missing": 100000,
+      "empty_vectors": 100000,
+      "deleted": 1
+    },
+    "transaction_splits": {
+      "n": 201,
+      "missing": 201,
+      "empty_vectors": 201,
+      "deleted": 1
+    },
+    "recurring_templates": {
+      "n": 201,
+      "missing": 201,
+      "empty_vectors": 201,
+      "deleted": 0
+    },
+    "loans": {
+      "n": 201,
+      "missing": 201,
+      "empty_vectors": 201,
+      "deleted": 0
+    },
+    "planning_items": {
+      "n": 0,
+      "missing": null,
+      "empty_vectors": null,
+      "deleted": null
+    },
+    "journals": 0,
+    "sequence": null,
+    "lamport": null,
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "uniqueSequences": 0
+  },
+  "after": {
+    "accounts": {
+      "n": 201,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 0
+    },
+    "categories": {
+      "n": 201,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 0
+    },
+    "ledger_entries": {
+      "n": 100000,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 1
+    },
+    "transaction_splits": {
+      "n": 201,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 1
+    },
+    "recurring_templates": {
+      "n": 201,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 0
+    },
+    "loans": {
+      "n": 201,
+      "missing": 0,
+      "empty_vectors": 0,
+      "deleted": 0
+    },
+    "planning_items": {
+      "n": 0,
+      "missing": null,
+      "empty_vectors": null,
+      "deleted": null
+    },
+    "journals": 101005,
+    "sequence": "101005",
+    "lamport": "101005",
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "uniqueSequences": 101005
+  },
+  "unchangedFinancialPayloadSha256": "27a19cae70d3417561765e8bb7a9b13c13c3df435edba3e97eb4e0679d29c7cd",
+  "queryPlans": {
+    "ids": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 189,
+        "detail": "SEARCH ledger_entries USING COVERING INDEX sqlite_autoindex_ledger_entries_1 (id>?)"
+      }
+    ],
+    "record": [
+      {
+        "id": 3,
+        "parent": 0,
+        "notused": 39,
+        "detail": "SEARCH ledger_entries USING INDEX sqlite_autoindex_ledger_entries_1 (id=?)"
+      }
+    ],
+    "journal": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 60,
+        "detail": "SEARCH sync_journal_entries USING INDEX journal_record_version (record_type=? AND record_id=? AND content_hash=?)"
+      }
+    ]
+  },
+  "windows": {
+    "open_schema_indexes": {
+      "elapsedMs": 51.58,
+      "startingRssBytes": 144564224,
+      "peakRssBytes": 148410368,
+      "endingRssBytes": 148410368,
+      "sampleIntervalMs": 5,
+      "samples": 10
+    },
+    "integrity": {
+      "elapsedMs": 94145.697,
+      "startingRssBytes": 162426880,
+      "peakRssBytes": 196423680,
+      "endingRssBytes": 196259840,
+      "sampleIntervalMs": 5,
+      "samples": 18829
+    },
+    "controller_or_preparation_total": {
+      "elapsedMs": 94146.087,
+      "startingRssBytes": 162426880,
+      "peakRssBytes": 196423680,
+      "endingRssBytes": 196259840,
+      "sampleIntervalMs": 5,
+      "samples": 18830
+    },
+    "postcheck_link_validation": {
+      "elapsedMs": 56.669,
+      "startingRssBytes": 196583424,
+      "peakRssBytes": 199864320,
+      "endingRssBytes": 197177344,
+      "sampleIntervalMs": 5,
+      "samples": 11
+    }
+  },
+  "queriesByStage": {
+    "open_schema_indexes": {
+      "other_statement": {
+        "calls": 1,
+        "returnedRows": 1,
+        "maximumRows": 1,
+        "awaitedMs": 1.67
+      }
+    },
+    "integrity": {
+      "settings_read": {
+        "calls": 202012,
+        "returnedRows": 202009,
+        "maximumRows": 1,
+        "awaitedMs": 10849.989
+      },
+      "settings_write": {
+        "calls": 202011,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 11934.954
+      },
+      "begin_transaction": {
+        "calls": 1022,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 0.0
+      },
+      "keyset_ids": {
+        "calls": 1022,
+        "returnedRows": 101005,
+        "maximumRows": 100,
+        "awaitedMs": 145.456
+      },
+      "record_payload": {
+        "calls": 202010,
+        "returnedRows": 202010,
+        "maximumRows": 1,
+        "awaitedMs": 16179.222
+      },
+      "journal_exists": {
+        "calls": 101005,
+        "returnedRows": 101005,
+        "maximumRows": 1,
+        "awaitedMs": 4498.451
+      },
+      "vector_write": {
+        "calls": 101005,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 7055.611
+      },
+      "hash_write": {
+        "calls": 101005,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 7751.486
+      },
+      "journal_insert": {
+        "calls": 101005,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 7226.249
+      },
+      "commit": {
+        "calls": 1022,
+        "returnedRows": 0,
+        "maximumRows": 0,
+        "awaitedMs": 1728.68
+      }
+    },
+    "postcheck_link_validation": {
+      "other_select": {
+        "calls": 2,
+        "returnedRows": 201,
+        "maximumRows": 201,
+        "awaitedMs": 50.803
+      }
+    }
+  },
+  "sqlExamples": {
+    "other_statement": "PRAGMA user_version",
+    "settings_read": "SELECT * FROM \"app_settings\" WHERE \"key\" = ?;",
+    "settings_write": "INSERT INTO \"app_settings\" (\"key\", \"value\") VALUES (?, ?)",
+    "keyset_ids": "SELECT id FROM accounts ORDER BY id ASC LIMIT 100",
+    "record_payload": "SELECT * FROM \"accounts\" WHERE \"id\" = ?;",
+    "journal_exists": "SELECT EXISTS(SELECT 1 FROM sync_journal_entries WHERE record_type=? AND record_id=?) AS present",
+    "vector_write": "UPDATE accounts SET version_vector_json=? WHERE id=?",
+    "hash_write": "UPDATE accounts SET content_hash=? WHERE id=?",
+    "journal_insert": "INSERT INTO \"sync_journal_entries\" (\"local_sequence\", \"lamport\", \"record_type\", \"record_id\", \"operation\", \"record_schema_version\", \"version_vector_json\", \"base_hash\", \"content_hash\", \"changed_fields_json\", \"payload_json\", \"applied_from_device\", \"created_at\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "other_select": "SELECT * FROM \"loans\";"
+  },
+  "maximumIdBatch": 100,
+  "maximumCommittedBatch": 100,
+  "matchingJournalMaximum": 0,
+  "examinedIds": 101005,
+  "committedExamined": 101005,
+  "notes": [
+    "Query awaited time includes database execution, cipher reads, IPC and scheduling; it is not pure SQLite CPU.",
+    "Residual time includes Dart decode/hash/model/loop work, allocations, GC and probe overhead; it is not pure hash CPU.",
+    "5ms RSS sampling can miss short peaks; process RSS includes the database isolate.",
+    "Fixture copy/hash/preflight/digest/postchecks are excluded from startup. OS cache is not cold.",
+    "No full SQL-shape allow-list runs in this timing probe; accepted A tests remain separate."
+  ],
+  "workingCopySha256": "7604c4d164a0bfc30cf3988a8a97d8d4bd30ff8ed2d218a36672651c759ef476"
+}

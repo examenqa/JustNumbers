@@ -1,0 +1,166 @@
+{
+  "family": "baseline",
+  "mode": "interrupt",
+  "size": 100000,
+  "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+  "fixtureManifest": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\legacy-prebaseline-100000.sqlite.json",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\restart-100000\\interrupted.sqlite",
+  "copyOrResumeVerificationMs": 9,
+  "measurements": {
+    "legacyBaselinePreparation": {
+      "elapsedMs": 267.358,
+      "startingRssBytes": 164204544,
+      "sampledPeakRssBytes": 165228544,
+      "endingRssBytes": 165228544,
+      "sampleIntervalMs": 5,
+      "samples": 53,
+      "includesDatabaseIsolate": true
+    }
+  },
+  "correctnessPassed": true,
+  "timingKind": "Flutter test JIT/debug; no latency threshold",
+  "financialFingerprintPreflightRequired": true,
+  "preconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 1,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 0,
+    "sequence": null,
+    "lamport": null,
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 1
+  },
+  "committedExamined": 100,
+  "examinedByType": {
+    "account": 100
+  },
+  "maximumCommittedBatch": 100,
+  "postconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 101,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 101,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 1,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 100,
+    "sequence": "100",
+    "lamport": "100",
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 1
+  },
+  "unchangedFinancialPayloadSha256": "27a19cae70d3417561765e8bb7a9b13c13c3df435edba3e97eb4e0679d29c7cd",
+  "journalCountByType": {
+    "account": 100,
+    "category": 0,
+    "transaction": 0,
+    "transaction_split": 0,
+    "recurring_template": 0,
+    "loan": 0,
+    "planning_item": 0
+  },
+  "maxRawRows": 0,
+  "maxJournalPayloadRows": 0,
+  "maxRowsByScope": {
+    "legacyBaselinePreparation": 1
+  },
+  "observedSelectCount": 503,
+  "retainedDiagnosticObservations": 200,
+  "expectedCancellation": true,
+  "separateMidBatchFault": {
+    "faultKind": "injected third journal insert, not cancellation",
+    "failedAttempt": {
+      "elapsedMs": 17.818,
+      "startingRssBytes": 174018560,
+      "sampledPeakRssBytes": 174321664,
+      "endingRssBytes": 174313472,
+      "sampleIntervalMs": 5,
+      "samples": 3,
+      "includesDatabaseIsolate": true
+    },
+    "restart": {
+      "elapsedMs": 73047.418,
+      "startingRssBytes": 176144384,
+      "sampledPeakRssBytes": 196624384,
+      "endingRssBytes": 196624384,
+      "sampleIntervalMs": 5,
+      "samples": 14601,
+      "includesDatabaseIsolate": true
+    },
+    "rollbackVerified": true,
+    "canonicalIntegrityAndNoOpPassed": true,
+    "workingCopy": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\injected-fault-100000-cb5ce86f\\fault.sqlite"
+  },
+  "workingCopyBytes": 22564864,
+  "sourceUnchanged": true
+}

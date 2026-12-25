@@ -1,0 +1,4 @@
+# Known defects are tagged for an explicit baseline lane, never skipped.
+# Plain flutter test includes these tests and remains red until they are fixed.
+tags:
+  stabilization:

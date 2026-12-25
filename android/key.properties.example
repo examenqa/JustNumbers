@@ -1,0 +1,6 @@
+# COPY to key.properties locally; never commit real passwords or the keystore.
+# Prefer an absolute keystore path outside this workspace; use forward slashes.
+storeFile=C:/private-signing/justnumbers-upload.jks
+storePassword=REPLACE_LOCALLY
+keyAlias=justnumbers-upload
+keyPassword=REPLACE_LOCALLY

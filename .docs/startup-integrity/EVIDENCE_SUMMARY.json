@@ -1,0 +1,599 @@
+{
+  "status": "Diagnosis/design only; no product optimization implemented",
+  "probeCasesPassed": 28,
+  "ordinaryTestsPassed": 349,
+  "analysis": "No issues found",
+  "lockedDependencies": "Passed",
+  "goldenTests": "Six existing comparisons included in the passing ordinary suite; no masters changed",
+  "builds": "Diagnostic Windows profile/AOT build passed. Generated target and release engine cache restored exactly. Existing 17 accepted release artifact hashes unchanged; no Android rebuild for tool-only changes.",
+  "preservation": {
+    "releaseArtifactHashesUnchanged": 17,
+    "acceptedFilesUnchanged": 591,
+    "toolHashes": [
+      {
+        "path": "run_startup_integrity_controls.ps1",
+        "sha256": "931fc1089e72a0ec58b9f601052b53b4963595f036d95f4c5d62032066bc93ff"
+      },
+      {
+        "path": "run_startup_integrity_probes.ps1",
+        "sha256": "576409c390a18857af2f3776a26cb1d490a6ad6fa943c2bb5046a217ee983e51"
+      },
+      {
+        "path": "startup_cipher_probe.dart",
+        "sha256": "e8d60e9070d2e69976291d00ba6e4dd555a87ce2076a8c7276e6afd5e151f2e8"
+      },
+      {
+        "path": "startup_integrity_probe_test.dart",
+        "sha256": "0bf8f4cbd9fecf7eba28ded8d83f7f536d57f03891c897be574927358b723d52"
+      },
+      {
+        "path": "startup_integrity_probe.dart",
+        "sha256": "0ff62858c3d426bb49f00afdaaab041556987eb40f0fa2978451d20947837761"
+      },
+      {
+        "path": "startup_integrity_profile_app.dart",
+        "sha256": "903242839b4b540ae23f4947f8321a6cdabf9dc8368b7f36bda987fb278a76b1"
+      }
+    ],
+    "normalWindowsBuildTargetRestored": true,
+    "releaseInputHashesUnchanged": 8,
+    "newResultHashes": [
+      {
+        "path": "jit-initialized-10000-direct.json",
+        "sha256": "ad857b7b6f9f1080a70541ef6ba9b9a93225ad5862cdbd3b541040f10a49d910"
+      },
+      {
+        "path": "jit-initialized-10000.json",
+        "sha256": "05fa8de47406dd36536c7df20d5fc452313633642f5f76cd3150952a42f54962"
+      },
+      {
+        "path": "jit-initialized-100000-direct.json",
+        "sha256": "df90bd4e111565e70897cc3264fd09c6d1b88ff2b9d6cf1b209fb080ed8517fd"
+      },
+      {
+        "path": "jit-initialized-100000.json",
+        "sha256": "8eba0cb3086ff91866b2e592a6c704502cbfc6115ccf7800d236091ae0fe051b"
+      },
+      {
+        "path": "jit-interrupt-10000.json",
+        "sha256": "0a89cbd026389c97e8a7f0e6df19258e26c59e5da611b43feb709b7d343ed6c3"
+      },
+      {
+        "path": "jit-interrupt-100000.json",
+        "sha256": "f3f52362911c74fb0f7577ba196b84461238f4ffb21aed5c6ed5decc9d157920"
+      },
+      {
+        "path": "jit-legacy-10000.json",
+        "sha256": "debf032a3293f72864c513e6b198dbf7168f365364a565de1c91ec3842d1764f"
+      },
+      {
+        "path": "jit-legacy-100000.json",
+        "sha256": "19ee7ea26259b56fdc3784ba229d7eaabadaf3b8e0bf9a8fa4640f93b5d23576"
+      },
+      {
+        "path": "jit-repeat-10000.json",
+        "sha256": "d5ee54bbdb96bac698f7181bb04072ea4096ff30163ee53207eb8a0e2f588453"
+      },
+      {
+        "path": "jit-repeat-100000.json",
+        "sha256": "136cff1f9cf005de9101b04a3d8a2827e262bbd86c6f46ae8ab4d180a08e7e59"
+      },
+      {
+        "path": "jit-resume-10000.json",
+        "sha256": "e8e248e2dc19c4b16e310c307c26bceaeb1652d709e898ff71a6e248b8d9cbe2"
+      },
+      {
+        "path": "jit-resume-100000.json",
+        "sha256": "cf8c92340e256a07c6e8556c3f41639929606eabaf437be5bfde2a1ac7c42d63"
+      },
+      {
+        "path": "profile-cipher-10000.json",
+        "sha256": "3bb50c32a23d06c382f1c9977db28b4e949a61eb2407b4f23fca2f155256894e"
+      },
+      {
+        "path": "profile-cipher-100000.json",
+        "sha256": "d454e3d4dedf22fd632fd4e4d108852482ea97c6fd2e85abee89499ced43938d"
+      },
+      {
+        "path": "profile-initialized-10000-cache32.json",
+        "sha256": "56b11ae45b1ab000ae4d0415118119a61174ddfa9cd13fa1762b00c8a6e9a39c"
+      },
+      {
+        "path": "profile-initialized-10000.json",
+        "sha256": "f7ed5fa3f4d1417c23fefc7f635cae0ab9b9e4ff61aa0dd82e58f0f9b49fdae0"
+      },
+      {
+        "path": "profile-initialized-100000-cache32.json",
+        "sha256": "0e360e3309eba093b17714c5b516d7168de52fc30b1af23358fcd4f12f22be79"
+      },
+      {
+        "path": "profile-initialized-100000-direct-cache32.json",
+        "sha256": "c64c6f20a240200c42ed675218ea8df67c2327d48f47710501ece40bd40c090e"
+      },
+      {
+        "path": "profile-initialized-100000-direct.json",
+        "sha256": "87cae15ab94fc5ec5a8ba0d305eea3bba1b43b4208f5a95afb8d48e5b1300440"
+      },
+      {
+        "path": "profile-initialized-100000.json",
+        "sha256": "c22c7116b22d007864fef805da1e280f056530a15ad26b966ce8814e21513ae9"
+      },
+      {
+        "path": "profile-interrupt-10000.json",
+        "sha256": "2eaff070b9d5e6d96ba1dcbfa927633eb6317e500552ec99354539871fb762ce"
+      },
+      {
+        "path": "profile-interrupt-100000.json",
+        "sha256": "e9303d69375136e75ea2847a7fbcf2ccf962d7c336e643ed86b79afc8d4f4063"
+      },
+      {
+        "path": "profile-legacy-10000.json",
+        "sha256": "90366a13d60f5570627225ba402123756e1a68c7de863ea0899ffb20bd509bf6"
+      },
+      {
+        "path": "profile-legacy-100000.json",
+        "sha256": "07cf5aff76926e1050180767334925ee52aa8a07ee61d2e347bd3e0a01456e6b"
+      },
+      {
+        "path": "profile-repeat-10000.json",
+        "sha256": "99f4948bbb047fcc06f6a4194ce8e7851846407819b2304df912321f3573829e"
+      },
+      {
+        "path": "profile-repeat-100000.json",
+        "sha256": "644ea7ed15d535ef0223519e0be061e41f8beb9aa347841f2ef098fd59285a40"
+      },
+      {
+        "path": "profile-resume-10000.json",
+        "sha256": "7566133cd6bbe6f60cb1b51c66452dabfcc4f7177d8d857d2cd8b5bfd1fb45e8"
+      },
+      {
+        "path": "profile-resume-100000.json",
+        "sha256": "9f50441c9a50a84926556d2c9d61d75dbcf0659e497d988fca0a817f5a1caa49"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "name": "jit-initialized-10000-direct.json",
+      "ms": 3546.562,
+      "stages": {
+        "open_schema_indexes": 37.327,
+        "integrity": 3416.975,
+        "seed_defaults": 15.106,
+        "recurring": 1.782,
+        "snapshot": 109.457,
+        "controller_or_preparation_total": 3546.562,
+        "postcheck_link_validation": 83.836
+      },
+      "calls": 22494,
+      "awaitedMs": 1779.059,
+      "rss": 156.53125,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-initialized-10000.json",
+      "ms": 3916.571,
+      "stages": {
+        "open_schema_indexes": 51.918,
+        "integrity": 3780.244,
+        "seed_defaults": 19.659,
+        "recurring": 1.725,
+        "snapshot": 112.05,
+        "controller_or_preparation_total": 3916.571,
+        "postcheck_link_validation": 81.921
+      },
+      "calls": 22494,
+      "awaitedMs": 2267.4179999999997,
+      "rss": 209.29296875,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-initialized-100000-direct.json",
+      "ms": 26964.818,
+      "stages": {
+        "open_schema_indexes": 46.383,
+        "integrity": 25967.593,
+        "seed_defaults": 16.226,
+        "recurring": 1.676,
+        "snapshot": 976.449,
+        "controller_or_preparation_total": 26964.818,
+        "postcheck_link_validation": 814.275
+      },
+      "calls": 205194,
+      "awaitedMs": 14257.764,
+      "rss": 173.25390625,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-initialized-100000.json",
+      "ms": 33370.276,
+      "stages": {
+        "open_schema_indexes": 52.891,
+        "integrity": 32355.398,
+        "seed_defaults": 18.147,
+        "recurring": 1.78,
+        "snapshot": 991.675,
+        "controller_or_preparation_total": 33370.276,
+        "postcheck_link_validation": 828.739
+      },
+      "calls": 205194,
+      "awaitedMs": 19980.344,
+      "rss": 188.10546875,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-interrupt-10000.json",
+      "ms": 235.644,
+      "stages": {
+        "open_schema_indexes": 42.977,
+        "integrity": 235.276,
+        "controller_or_preparation_total": 235.644,
+        "postcheck_link_validation": 12.057
+      },
+      "calls": 1006,
+      "awaitedMs": 140.92000000000002,
+      "rss": 150.73046875,
+      "committed": 100,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-interrupt-100000.json",
+      "ms": 232.808,
+      "stages": {
+        "open_schema_indexes": 42.666,
+        "integrity": 232.39,
+        "controller_or_preparation_total": 232.808,
+        "postcheck_link_validation": 40.957
+      },
+      "calls": 1006,
+      "awaitedMs": 135.826,
+      "rss": 159.36328125,
+      "committed": 100,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-legacy-10000.json",
+      "ms": 10630.02,
+      "stages": {
+        "open_schema_indexes": 40.457,
+        "integrity": 10629.629,
+        "controller_or_preparation_total": 10630.02,
+        "postcheck_link_validation": 12.212
+      },
+      "calls": 110419,
+      "awaitedMs": 7429.923000000001,
+      "rss": 176.28125,
+      "committed": 11005,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-legacy-100000.json",
+      "ms": 94146.087,
+      "stages": {
+        "open_schema_indexes": 51.58,
+        "integrity": 94145.697,
+        "controller_or_preparation_total": 94146.087,
+        "postcheck_link_validation": 56.669
+      },
+      "calls": 1013119,
+      "awaitedMs": 67370.09799999998,
+      "rss": 187.32421875,
+      "committed": 101005,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-repeat-10000.json",
+      "ms": 4668.805,
+      "stages": {
+        "open_schema_indexes": 40.999,
+        "integrity": 4529.874,
+        "seed_defaults": 21.617,
+        "recurring": 1.657,
+        "snapshot": 112.305,
+        "controller_or_preparation_total": 4668.805,
+        "postcheck_link_validation": 84.982
+      },
+      "calls": 22494,
+      "awaitedMs": 2753.021,
+      "rss": 207.96484375,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-repeat-100000.json",
+      "ms": 31238.108,
+      "stages": {
+        "open_schema_indexes": 38.914,
+        "integrity": 30221.499,
+        "seed_defaults": 17.111,
+        "recurring": 1.858,
+        "snapshot": 994.568,
+        "controller_or_preparation_total": 31238.108,
+        "postcheck_link_validation": 827.72
+      },
+      "calls": 205194,
+      "awaitedMs": 18614.864,
+      "rss": 185.59375,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-resume-10000.json",
+      "ms": 10978.179,
+      "stages": {
+        "open_schema_indexes": 42.98,
+        "integrity": 10977.796,
+        "controller_or_preparation_total": 10978.179,
+        "postcheck_link_validation": 10.074
+      },
+      "calls": 109618,
+      "awaitedMs": 7640.911999999999,
+      "rss": 174.296875,
+      "committed": 11005,
+      "maxBatch": 100
+    },
+    {
+      "name": "jit-resume-100000.json",
+      "ms": 96758.387,
+      "stages": {
+        "open_schema_indexes": 40.839,
+        "integrity": 96758.013,
+        "controller_or_preparation_total": 96758.387,
+        "postcheck_link_validation": 54.993
+      },
+      "calls": 1012318,
+      "awaitedMs": 69587.85800000001,
+      "rss": 184.2421875,
+      "committed": 101005,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-cipher-10000.json",
+      "ms": 36.561,
+      "rss": 92.21875
+    },
+    {
+      "name": "profile-cipher-100000.json",
+      "ms": 271.617,
+      "rss": 91.09375
+    },
+    {
+      "name": "profile-initialized-10000-cache32.json",
+      "ms": 2442.42,
+      "stages": {
+        "open_schema_indexes": 5.41,
+        "integrity": 2366.249,
+        "seed_defaults": 6.326,
+        "recurring": 0.465,
+        "snapshot": 69.319,
+        "controller_or_preparation_total": 2442.42,
+        "postcheck_link_validation": 32.823
+      },
+      "calls": 22494,
+      "awaitedMs": 1629.875,
+      "rss": 125.23828125,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-initialized-10000.json",
+      "ms": 2692.427,
+      "stages": {
+        "open_schema_indexes": 8.325,
+        "integrity": 2586.91,
+        "seed_defaults": 8.226,
+        "recurring": 0.478,
+        "snapshot": 96.737,
+        "controller_or_preparation_total": 2692.427,
+        "postcheck_link_validation": 74.62
+      },
+      "calls": 22494,
+      "awaitedMs": 1856.5700000000002,
+      "rss": 109.91015625,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-initialized-100000-cache32.json",
+      "ms": 24129.533,
+      "stages": {
+        "open_schema_indexes": 5.941,
+        "integrity": 23217.572,
+        "seed_defaults": 7.709,
+        "recurring": 0.449,
+        "snapshot": 903.724,
+        "controller_or_preparation_total": 24129.533,
+        "postcheck_link_validation": 249.257
+      },
+      "calls": 205194,
+      "awaitedMs": 16508.836,
+      "rss": 158.859375,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-initialized-100000-direct-cache32.json",
+      "ms": 15806.87,
+      "stages": {
+        "open_schema_indexes": 4.838,
+        "integrity": 14897.464,
+        "seed_defaults": 2.974,
+        "recurring": 0.308,
+        "snapshot": 906.041,
+        "controller_or_preparation_total": 15806.87,
+        "postcheck_link_validation": 245.999
+      },
+      "calls": 205194,
+      "awaitedMs": 8689.976999999999,
+      "rss": 147.9453125,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-initialized-100000-direct.json",
+      "ms": 16031.181,
+      "stages": {
+        "open_schema_indexes": 4.68,
+        "integrity": 15141.265,
+        "seed_defaults": 3.145,
+        "recurring": 0.322,
+        "snapshot": 886.364,
+        "controller_or_preparation_total": 16031.181,
+        "postcheck_link_validation": 724.863
+      },
+      "calls": 205194,
+      "awaitedMs": 8939.076000000001,
+      "rss": 113.09765625,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-initialized-100000.json",
+      "ms": 24637.038,
+      "stages": {
+        "open_schema_indexes": 6.166,
+        "integrity": 23722.328,
+        "seed_defaults": 6.856,
+        "recurring": 0.436,
+        "snapshot": 907.311,
+        "controller_or_preparation_total": 24637.038,
+        "postcheck_link_validation": 730.846
+      },
+      "calls": 205194,
+      "awaitedMs": 17070.574,
+      "rss": 124.6953125,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-interrupt-10000.json",
+      "ms": 75.65,
+      "stages": {
+        "open_schema_indexes": 5.476,
+        "integrity": 75.642,
+        "controller_or_preparation_total": 75.65,
+        "postcheck_link_validation": 6.029
+      },
+      "calls": 1006,
+      "awaitedMs": 65.339,
+      "rss": 97.2265625,
+      "committed": 100,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-interrupt-100000.json",
+      "ms": 66.333,
+      "stages": {
+        "open_schema_indexes": 20.563,
+        "integrity": 66.327,
+        "controller_or_preparation_total": 66.333,
+        "postcheck_link_validation": 32.93
+      },
+      "calls": 1006,
+      "awaitedMs": 57.918,
+      "rss": 100.21875,
+      "committed": 100,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-legacy-10000.json",
+      "ms": 7349.012,
+      "stages": {
+        "open_schema_indexes": 6.294,
+        "integrity": 7349.008,
+        "controller_or_preparation_total": 7349.012,
+        "postcheck_link_validation": 7.633
+      },
+      "calls": 110419,
+      "awaitedMs": 6343.993,
+      "rss": 105.109375,
+      "committed": 11005,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-legacy-100000.json",
+      "ms": 69884.89,
+      "stages": {
+        "open_schema_indexes": 6.057,
+        "integrity": 69884.886,
+        "controller_or_preparation_total": 69884.89,
+        "postcheck_link_validation": 49.904
+      },
+      "calls": 1013119,
+      "awaitedMs": 60121.301999999996,
+      "rss": 116.69921875,
+      "committed": 101005,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-repeat-10000.json",
+      "ms": 2692.863,
+      "stages": {
+        "open_schema_indexes": 5.317,
+        "integrity": 2586.17,
+        "seed_defaults": 8.438,
+        "recurring": 0.613,
+        "snapshot": 97.568,
+        "controller_or_preparation_total": 2692.863,
+        "postcheck_link_validation": 75.053
+      },
+      "calls": 22494,
+      "awaitedMs": 1850.854,
+      "rss": 107.078125,
+      "committed": 11063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-repeat-100000.json",
+      "ms": 24611.015,
+      "stages": {
+        "open_schema_indexes": 5.189,
+        "integrity": 23695.437,
+        "seed_defaults": 8.306,
+        "recurring": 0.461,
+        "snapshot": 906.737,
+        "controller_or_preparation_total": 24611.015,
+        "postcheck_link_validation": 745.316
+      },
+      "calls": 205194,
+      "awaitedMs": 17000.098,
+      "rss": 125.609375,
+      "committed": 101063,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-resume-10000.json",
+      "ms": 7271.208,
+      "stages": {
+        "open_schema_indexes": 6.098,
+        "integrity": 7271.203,
+        "controller_or_preparation_total": 7271.208,
+        "postcheck_link_validation": 7.999
+      },
+      "calls": 109618,
+      "awaitedMs": 6294.514000000001,
+      "rss": 109.53125,
+      "committed": 11005,
+      "maxBatch": 100
+    },
+    {
+      "name": "profile-resume-100000.json",
+      "ms": 68704.142,
+      "stages": {
+        "open_schema_indexes": 4.931,
+        "integrity": 68704.138,
+        "controller_or_preparation_total": 68704.142,
+        "postcheck_link_validation": 50.04
+      },
+      "calls": 1012318,
+      "awaitedMs": 59378.151000000005,
+      "rss": 117.265625,
+      "committed": 101005,
+      "maxBatch": 100
+    }
+  ]
+}

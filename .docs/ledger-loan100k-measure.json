@@ -1,0 +1,147 @@
+{
+  "shape": "100k-linked-loan",
+  "sourceSha256": "6bccda1885e9c7818d5346fbd26dfd73a18276e721fe135611c18b3eec4cf03a",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\loan-scale-v2\\loan-measurement-f9075fc6\\loan.sqlite",
+  "measurements": {
+    "loan100kAggregatesAndInstallmentHistory": {
+      "elapsedMs": 1162.736,
+      "startingRssBytes": 153993216,
+      "sampledPeakRssBytes": 153993216,
+      "endingRssBytes": 153333760,
+      "sampleIntervalMs": 5,
+      "samples": 71,
+      "includesDatabaseIsolate": true
+    },
+    "loan100kPaymentValidation": {
+      "elapsedMs": 4683.219,
+      "startingRssBytes": 153333760,
+      "sampledPeakRssBytes": 164835328,
+      "endingRssBytes": 164519936,
+      "sampleIntervalMs": 5,
+      "samples": 763,
+      "includesDatabaseIsolate": true
+    },
+    "loan100kNewPaymentMutation": {
+      "elapsedMs": 1942.968,
+      "startingRssBytes": 164519936,
+      "sampledPeakRssBytes": 165453824,
+      "endingRssBytes": 165453824,
+      "sampleIntervalMs": 5,
+      "samples": 132,
+      "includesDatabaseIsolate": true
+    },
+    "loan100kCorrectionAndDeletion": {
+      "elapsedMs": 3790.793,
+      "startingRssBytes": 165527552,
+      "sampledPeakRssBytes": 165670912,
+      "endingRssBytes": 165486592,
+      "sampleIntervalMs": 5,
+      "samples": 256,
+      "includesDatabaseIsolate": true
+    }
+  },
+  "preconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 1,
+      "category": 40,
+      "transaction": 100000,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 1,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 100042,
+    "sequence": "100082",
+    "lamport": "100082",
+    "amountSum": 1100000,
+    "postedExpense": 1100000,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 0
+  },
+  "postconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 1,
+      "category": 40,
+      "transaction": 100001,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 1,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 100045,
+    "sequence": "100085",
+    "lamport": "100085",
+    "amountSum": 1100011,
+    "postedExpense": 1100000,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 0
+  },
+  "maxRawRows": 100,
+  "maxRowsByScope": {
+    "loan100kAggregatesAndInstallmentHistory": 1,
+    "loan100kPaymentValidation": 100,
+    "loan100kNewPaymentMutation": 1,
+    "loan100kCorrectionAndDeletion": 1
+  },
+  "correctnessPassed": true,
+  "fixtureGenerationExcluded": true,
+  "canonicalIntegrityPassed": true
+}

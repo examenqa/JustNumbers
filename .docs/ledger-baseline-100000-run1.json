@@ -1,0 +1,159 @@
+{
+  "family": "baseline",
+  "mode": "measure",
+  "size": 100000,
+  "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+  "fixtureManifest": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\legacy-prebaseline-100000.sqlite.json",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\measurement-baseline-100000-f8a53977\\measure.sqlite",
+  "copyOrResumeVerificationMs": 8,
+  "measurements": {
+    "legacyBaselinePreparation": {
+      "elapsedMs": 191901.81,
+      "startingRssBytes": 164028416,
+      "sampledPeakRssBytes": 184627200,
+      "endingRssBytes": 184414208,
+      "sampleIntervalMs": 5,
+      "samples": 38292,
+      "includesDatabaseIsolate": true
+    },
+    "metadata201DimensionReloadAndReport": {
+      "elapsedMs": 1401.981,
+      "startingRssBytes": 184008704,
+      "sampledPeakRssBytes": 192172032,
+      "endingRssBytes": 185040896,
+      "sampleIntervalMs": 5,
+      "samples": 96,
+      "includesDatabaseIsolate": true
+    }
+  },
+  "correctnessPassed": true,
+  "timingKind": "Flutter test JIT/debug; no latency threshold",
+  "preconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 1,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 0,
+    "sequence": null,
+    "lamport": null,
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 1
+  },
+  "committedExamined": 101005,
+  "examinedByType": {
+    "account": 201,
+    "category": 201,
+    "transaction": 100000,
+    "transaction_split": 201,
+    "recurring_template": 201,
+    "loan": 201,
+    "planning_item": 0
+  },
+  "maximumCommittedBatch": 100,
+  "postconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 201,
+      "category": 201,
+      "transaction": 100000,
+      "transaction_split": 201,
+      "recurring_template": 201,
+      "loan": 201,
+      "planning_item": 0
+    },
+    "missingHashes": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 1,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 101005,
+    "sequence": "101005",
+    "lamport": "101005",
+    "amountSum": 10000000,
+    "postedExpense": 9999800,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 1
+  },
+  "unchangedFinancialPayloadSha256": "27a19cae70d3417561765e8bb7a9b13c13c3df435edba3e97eb4e0679d29c7cd",
+  "journalCountByType": {
+    "account": 201,
+    "category": 201,
+    "transaction": 100000,
+    "transaction_split": 201,
+    "recurring_template": 201,
+    "loan": 201,
+    "planning_item": 0
+  },
+  "postValidationMsExcluded": 100710,
+  "canonicalIntegrityAndNoOpPassed": true,
+  "maxRawRows": 7,
+  "maxJournalPayloadRows": 1,
+  "maxRowsByScope": {
+    "legacyBaselinePreparation": 100,
+    "metadata201DimensionReloadAndReport": 201,
+    "postValidationNoOp": 100
+  },
+  "observedSelectCount": 709098,
+  "retainedDiagnosticObservations": 200,
+  "workingCopyBytes": 150925312,
+  "sourceUnchanged": true
+}

@@ -1,0 +1,221 @@
+{
+  "family": "reads",
+  "mode": "measure",
+  "size": 100000,
+  "sourceSha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+  "fixtureManifest": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\ledger-100000.sqlite.json",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build\\ledger-read-fixtures\\measurement-reads-100000-cde07a1e\\measure.sqlite",
+  "copyOrResumeVerificationMs": 59,
+  "measurements": {
+    "initializedControllerStartup": {
+      "elapsedMs": 116595.78,
+      "startingRssBytes": 151076864,
+      "sampledPeakRssBytes": 190783488,
+      "endingRssBytes": 183918592,
+      "sampleIntervalMs": 5,
+      "samples": 23145,
+      "includesDatabaseIsolate": true
+    },
+    "warmReload": {
+      "elapsedMs": 1082.782,
+      "startingRssBytes": 183996416,
+      "sampledPeakRssBytes": 190726144,
+      "endingRssBytes": 183889920,
+      "sampleIntervalMs": 5,
+      "samples": 72,
+      "includesDatabaseIsolate": true
+    },
+    "page0": {
+      "elapsedMs": 193.936,
+      "startingRssBytes": 183889920,
+      "sampledPeakRssBytes": 183910400,
+      "endingRssBytes": 183869440,
+      "sampleIntervalMs": 5,
+      "samples": 17,
+      "includesDatabaseIsolate": true
+    },
+    "deepPage": {
+      "elapsedMs": 308.603,
+      "startingRssBytes": 183869440,
+      "sampledPeakRssBytes": 183881728,
+      "endingRssBytes": 183881728,
+      "sampleIntervalMs": 5,
+      "samples": 22,
+      "includesDatabaseIsolate": true
+    },
+    "unicodeLiteralSearch": {
+      "elapsedMs": 230.726,
+      "startingRssBytes": 183881728,
+      "sampledPeakRssBytes": 184221696,
+      "endingRssBytes": 184217600,
+      "sampleIntervalMs": 5,
+      "samples": 17,
+      "includesDatabaseIsolate": true
+    },
+    "allTimeReport": {
+      "elapsedMs": 498.149,
+      "startingRssBytes": 184217600,
+      "sampledPeakRssBytes": 187719680,
+      "endingRssBytes": 184119296,
+      "sampleIntervalMs": 5,
+      "samples": 35,
+      "includesDatabaseIsolate": true
+    },
+    "budgetSummary": {
+      "elapsedMs": 34.499,
+      "startingRssBytes": 184119296,
+      "sampledPeakRssBytes": 184795136,
+      "endingRssBytes": 184795136,
+      "sampleIntervalMs": 5,
+      "samples": 2,
+      "includesDatabaseIsolate": true
+    },
+    "estimates": {
+      "elapsedMs": 620.886,
+      "startingRssBytes": 184795136,
+      "sampledPeakRssBytes": 191021056,
+      "endingRssBytes": 183955456,
+      "sampleIntervalMs": 5,
+      "samples": 43,
+      "includesDatabaseIsolate": true
+    },
+    "loan1000Payments": {
+      "elapsedMs": 4.112,
+      "startingRssBytes": 183955456,
+      "sampledPeakRssBytes": 183955456,
+      "endingRssBytes": 183955456,
+      "sampleIntervalMs": 5,
+      "samples": 1,
+      "includesDatabaseIsolate": true
+    }
+  },
+  "correctnessPassed": true,
+  "timingKind": "Flutter test JIT/debug; no latency threshold",
+  "financialFingerprintPreflightRequired": false,
+  "preconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 20,
+      "category": 40,
+      "transaction": 101000,
+      "transaction_split": 0,
+      "recurring_template": 1,
+      "loan": 1,
+      "planning_item": 1
+    },
+    "missingHashes": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 101065,
+    "sequence": "101105",
+    "lamport": "101105",
+    "amountSum": 10900967,
+    "postedExpense": 8462333,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 3226
+  },
+  "committedExamined": 101063,
+  "examinedByType": {
+    "account": 20,
+    "category": 40,
+    "transaction": 101000,
+    "transaction_split": 0,
+    "recurring_template": 1,
+    "loan": 1,
+    "planning_item": 1
+  },
+  "maximumCommittedBatch": 100,
+  "postconditions": {
+    "schema": 4,
+    "counts": {
+      "account": 20,
+      "category": 40,
+      "transaction": 101000,
+      "transaction_split": 0,
+      "recurring_template": 1,
+      "loan": 1,
+      "planning_item": 1
+    },
+    "missingHashes": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "emptyVectors": {
+      "account": 0,
+      "category": 0,
+      "transaction": 0,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "tombstones": {
+      "account": 0,
+      "category": 0,
+      "transaction": 1,
+      "transaction_split": 0,
+      "recurring_template": 0,
+      "loan": 0,
+      "planning_item": 0
+    },
+    "journals": 101065,
+    "sequence": "101105",
+    "lamport": "101105",
+    "amountSum": 10900967,
+    "postedExpense": 8462333,
+    "brokenReferences": 0,
+    "invalidLegacySplits": 0,
+    "pending": 3226
+  },
+  "unchangedFinancialPayloadSha256": "f046caa2b7f0d32a6005bbb27f7027ca48832dd073612bd99d0023d6e50bce6e",
+  "postValidationMsExcluded": 111874,
+  "canonicalIntegrityAndNoOpPassed": true,
+  "maxRawRows": 50,
+  "maxJournalPayloadRows": 1,
+  "maxRowsByScope": {
+    "initializedControllerStartup": 100,
+    "warmReload": 20,
+    "page0": 50,
+    "deepPage": 49,
+    "unicodeLiteralSearch": 50,
+    "allTimeReport": 2,
+    "budgetSummary": 2,
+    "estimates": 20,
+    "loan1000Payments": 1,
+    "postValidationNoOp": 100
+  },
+  "observedSelectCount": 406425,
+  "retainedDiagnosticObservations": 200,
+  "workingCopyBytes": 169082880,
+  "sourceUnchanged": true
+}

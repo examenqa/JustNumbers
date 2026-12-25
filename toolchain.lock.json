@@ -1,0 +1,7 @@
+{
+  "flutterVersion": "3.47.2",
+  "frameworkRevision": "d3b14c876900e553bc736ca19295fc09e3853e8e",
+  "dartSdkVersion": "3.13.2",
+  "channel": "stable",
+  "notes": "Isolated SDK: .toolchains/flutter-3.47.2, official tag 3.47.2. Shared SDK is unchanged. Change deliberately with full native builds and regression tests."
+}

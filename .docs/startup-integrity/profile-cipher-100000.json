@@ -1,0 +1,18 @@
+{
+  "label": "profile-cipher-100000",
+  "size": 100000,
+  "mode": "cipher",
+  "environment": "Windows Flutter profile/AOT",
+  "processId": 20504,
+  "acceptedSourceSha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+  "workingCopy": "C:\\MyApps\\JustNumbers\\build/startup-integrity-fixtures/profile-cipher-100000\\justnumbers.sqlite",
+  "workingCopySha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+  "elapsedMs": 271.617,
+  "startingRssBytes": 93429760,
+  "peakRssBytes": 95518720,
+  "endingRssBytes": 95518720,
+  "samples": 1,
+  "sampleIntervalMs": 5,
+  "correctnessPassed": true,
+  "note": "Actual prepareEncryptedDatabase on a valid encrypted copy, including full cipher_integrity_check. Native verification is synchronous and can prevent 5ms timer samples; RSS peak is especially incomplete here. KDF/UI/restore recovery excluded."
+}

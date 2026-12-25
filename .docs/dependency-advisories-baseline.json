@@ -1,0 +1,1065 @@
+{
+  "source": "https://api.osv.dev/v1/querybatch",
+  "details": [],
+  "limitations": [
+    "No match is not proof of safety. OSV coverage varies by ecosystem.",
+    "Excludes native C/C++ binary internals and unresolved Apple dependency graphs.",
+    "Flutter engine/SQLCipher/provider security requires separate upstream review."
+  ],
+  "checkedAtUtc": "2026-09-19T16:19:15.4869590Z",
+  "packagesQueried": 210,
+  "format": "justnumbers-public-dependency-advisory-check-v1",
+  "matches": [],
+  "packages": [
+    {
+      "name": "androidx.activity:activity",
+      "ecosystem": "Maven",
+      "version": "1.8.1"
+    },
+    {
+      "name": "androidx.annotation:annotation",
+      "ecosystem": "Maven",
+      "version": "1.10.0"
+    },
+    {
+      "name": "androidx.annotation:annotation-experimental",
+      "ecosystem": "Maven",
+      "version": "1.4.1"
+    },
+    {
+      "name": "androidx.annotation:annotation-jvm",
+      "ecosystem": "Maven",
+      "version": "1.10.0"
+    },
+    {
+      "name": "androidx.appcompat:appcompat",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.appcompat:appcompat-resources",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.arch.core:core-common",
+      "ecosystem": "Maven",
+      "version": "2.2.0"
+    },
+    {
+      "name": "androidx.arch.core:core-runtime",
+      "ecosystem": "Maven",
+      "version": "2.2.0"
+    },
+    {
+      "name": "androidx.biometric:biometric",
+      "ecosystem": "Maven",
+      "version": "1.1.0"
+    },
+    {
+      "name": "androidx.camera.featurecombinationquery:featurecombinationquery",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.camera:camera-camera2",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.camera:camera-camera2-pipe",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.camera:camera-core",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.camera:camera-lifecycle",
+      "ecosystem": "Maven",
+      "version": "1.6.1"
+    },
+    {
+      "name": "androidx.collection:collection",
+      "ecosystem": "Maven",
+      "version": "1.4.2"
+    },
+    {
+      "name": "androidx.collection:collection-jvm",
+      "ecosystem": "Maven",
+      "version": "1.4.2"
+    },
+    {
+      "name": "androidx.concurrent:concurrent-futures",
+      "ecosystem": "Maven",
+      "version": "1.1.0"
+    },
+    {
+      "name": "androidx.concurrent:concurrent-futures-ktx",
+      "ecosystem": "Maven",
+      "version": "1.1.0"
+    },
+    {
+      "name": "androidx.core:core",
+      "ecosystem": "Maven",
+      "version": "1.18.0"
+    },
+    {
+      "name": "androidx.core:core-backported-fixes",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.core:core-ktx",
+      "ecosystem": "Maven",
+      "version": "1.18.0"
+    },
+    {
+      "name": "androidx.core:core-viewtree",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.cursoradapter:cursoradapter",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.customview:customview",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.drawerlayout:drawerlayout",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.emoji2:emoji2",
+      "ecosystem": "Maven",
+      "version": "1.2.0"
+    },
+    {
+      "name": "androidx.emoji2:emoji2-views-helper",
+      "ecosystem": "Maven",
+      "version": "1.2.0"
+    },
+    {
+      "name": "androidx.exifinterface:exifinterface",
+      "ecosystem": "Maven",
+      "version": "1.4.2"
+    },
+    {
+      "name": "androidx.fragment:fragment",
+      "ecosystem": "Maven",
+      "version": "1.8.9"
+    },
+    {
+      "name": "androidx.interpolator:interpolator",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common-java8",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-common-jvm",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata-core",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-livedata-core-ktx",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-process",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-runtime-android",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-android",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+      "ecosystem": "Maven",
+      "version": "2.8.7"
+    },
+    {
+      "name": "androidx.loader:loader",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.profileinstaller:profileinstaller",
+      "ecosystem": "Maven",
+      "version": "1.3.1"
+    },
+    {
+      "name": "androidx.resourceinspection:resourceinspection-annotation",
+      "ecosystem": "Maven",
+      "version": "1.0.1"
+    },
+    {
+      "name": "androidx.savedstate:savedstate",
+      "ecosystem": "Maven",
+      "version": "1.2.1"
+    },
+    {
+      "name": "androidx.startup:startup-runtime",
+      "ecosystem": "Maven",
+      "version": "1.1.1"
+    },
+    {
+      "name": "androidx.tracing:tracing",
+      "ecosystem": "Maven",
+      "version": "1.3.0"
+    },
+    {
+      "name": "androidx.tracing:tracing-android",
+      "ecosystem": "Maven",
+      "version": "1.3.0"
+    },
+    {
+      "name": "androidx.tracing:tracing-ktx",
+      "ecosystem": "Maven",
+      "version": "1.3.0"
+    },
+    {
+      "name": "androidx.vectordrawable:vectordrawable",
+      "ecosystem": "Maven",
+      "version": "1.1.0"
+    },
+    {
+      "name": "androidx.vectordrawable:vectordrawable-animated",
+      "ecosystem": "Maven",
+      "version": "1.1.0"
+    },
+    {
+      "name": "androidx.versionedparcelable:versionedparcelable",
+      "ecosystem": "Maven",
+      "version": "1.1.1"
+    },
+    {
+      "name": "androidx.viewpager:viewpager",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.window.extensions.core:core",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "androidx.window:window",
+      "ecosystem": "Maven",
+      "version": "1.2.0"
+    },
+    {
+      "name": "androidx.window:window-java",
+      "ecosystem": "Maven",
+      "version": "1.2.0"
+    },
+    {
+      "name": "com.getkeepsafe.relinker:relinker",
+      "ecosystem": "Maven",
+      "version": "1.4.5"
+    },
+    {
+      "name": "com.google.android.datatransport:transport-api",
+      "ecosystem": "Maven",
+      "version": "2.2.1"
+    },
+    {
+      "name": "com.google.android.datatransport:transport-backend-cct",
+      "ecosystem": "Maven",
+      "version": "2.3.3"
+    },
+    {
+      "name": "com.google.android.datatransport:transport-runtime",
+      "ecosystem": "Maven",
+      "version": "2.2.6"
+    },
+    {
+      "name": "com.google.android.gms:play-services-base",
+      "ecosystem": "Maven",
+      "version": "18.5.0"
+    },
+    {
+      "name": "com.google.android.gms:play-services-basement",
+      "ecosystem": "Maven",
+      "version": "18.4.0"
+    },
+    {
+      "name": "com.google.android.gms:play-services-mlkit-barcode-scanning",
+      "ecosystem": "Maven",
+      "version": "18.3.1"
+    },
+    {
+      "name": "com.google.android.gms:play-services-tasks",
+      "ecosystem": "Maven",
+      "version": "18.2.0"
+    },
+    {
+      "name": "com.google.android.odml:image",
+      "ecosystem": "Maven",
+      "version": "1.0.0-beta1"
+    },
+    {
+      "name": "com.google.auto.value:auto-value-annotations",
+      "ecosystem": "Maven",
+      "version": "1.6.3"
+    },
+    {
+      "name": "com.google.code.findbugs:jsr305",
+      "ecosystem": "Maven",
+      "version": "3.0.2"
+    },
+    {
+      "name": "com.google.code.gson:gson",
+      "ecosystem": "Maven",
+      "version": "2.13.2"
+    },
+    {
+      "name": "com.google.crypto.tink:tink-android",
+      "ecosystem": "Maven",
+      "version": "1.21.0"
+    },
+    {
+      "name": "com.google.dagger:dagger",
+      "ecosystem": "Maven",
+      "version": "2.59"
+    },
+    {
+      "name": "com.google.errorprone:error_prone_annotations",
+      "ecosystem": "Maven",
+      "version": "2.41.0"
+    },
+    {
+      "name": "com.google.firebase:firebase-annotations",
+      "ecosystem": "Maven",
+      "version": "16.0.0"
+    },
+    {
+      "name": "com.google.firebase:firebase-components",
+      "ecosystem": "Maven",
+      "version": "16.1.0"
+    },
+    {
+      "name": "com.google.firebase:firebase-encoders",
+      "ecosystem": "Maven",
+      "version": "16.1.0"
+    },
+    {
+      "name": "com.google.firebase:firebase-encoders-json",
+      "ecosystem": "Maven",
+      "version": "17.1.0"
+    },
+    {
+      "name": "com.google.guava:listenablefuture",
+      "ecosystem": "Maven",
+      "version": "1.0"
+    },
+    {
+      "name": "com.google.mlkit:barcode-scanning",
+      "ecosystem": "Maven",
+      "version": "17.3.0"
+    },
+    {
+      "name": "com.google.mlkit:barcode-scanning-common",
+      "ecosystem": "Maven",
+      "version": "17.0.0"
+    },
+    {
+      "name": "com.google.mlkit:common",
+      "ecosystem": "Maven",
+      "version": "18.11.0"
+    },
+    {
+      "name": "com.google.mlkit:vision-common",
+      "ecosystem": "Maven",
+      "version": "17.3.0"
+    },
+    {
+      "name": "com.google.mlkit:vision-interfaces",
+      "ecosystem": "Maven",
+      "version": "16.3.0"
+    },
+    {
+      "name": "commons-io:commons-io",
+      "ecosystem": "Maven",
+      "version": "2.20.0"
+    },
+    {
+      "name": "io.flutter:arm64_v8a_debug",
+      "ecosystem": "Maven",
+      "version": "1.0.0-0cd610717bde95fd88343c64f81c11ba4e5c0010"
+    },
+    {
+      "name": "io.flutter:armeabi_v7a_debug",
+      "ecosystem": "Maven",
+      "version": "1.0.0-0cd610717bde95fd88343c64f81c11ba4e5c0010"
+    },
+    {
+      "name": "io.flutter:flutter_embedding_debug",
+      "ecosystem": "Maven",
+      "version": "1.0.0-0cd610717bde95fd88343c64f81c11ba4e5c0010"
+    },
+    {
+      "name": "io.flutter:x86_64_debug",
+      "ecosystem": "Maven",
+      "version": "1.0.0-0cd610717bde95fd88343c64f81c11ba4e5c0010"
+    },
+    {
+      "name": "jakarta.inject:jakarta.inject-api",
+      "ecosystem": "Maven",
+      "version": "2.0.1"
+    },
+    {
+      "name": "javax.inject:javax.inject",
+      "ecosystem": "Maven",
+      "version": "1"
+    },
+    {
+      "name": "org.apache.tika:tika-core",
+      "ecosystem": "Maven",
+      "version": "3.2.3"
+    },
+    {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "ecosystem": "Maven",
+      "version": "2.3.20"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:atomicfu",
+      "ecosystem": "Maven",
+      "version": "0.28.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:atomicfu-jvm",
+      "ecosystem": "Maven",
+      "version": "0.28.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "ecosystem": "Maven",
+      "version": "1.11.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+      "ecosystem": "Maven",
+      "version": "1.11.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "ecosystem": "Maven",
+      "version": "1.11.0"
+    },
+    {
+      "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+      "ecosystem": "Maven",
+      "version": "1.11.0"
+    },
+    {
+      "name": "org.jetbrains:annotations",
+      "ecosystem": "Maven",
+      "version": "23.0.0"
+    },
+    {
+      "name": "org.jspecify:jspecify",
+      "ecosystem": "Maven",
+      "version": "1.0.0"
+    },
+    {
+      "name": "org.slf4j:slf4j-api",
+      "ecosystem": "Maven",
+      "version": "2.0.17"
+    },
+    {
+      "name": "_fe_analyzer_shared",
+      "ecosystem": "Pub",
+      "version": "100.0.0"
+    },
+    {
+      "name": "analyzer",
+      "ecosystem": "Pub",
+      "version": "13.0.0"
+    },
+    {
+      "name": "args",
+      "ecosystem": "Pub",
+      "version": "2.7.0"
+    },
+    {
+      "name": "async",
+      "ecosystem": "Pub",
+      "version": "2.13.1"
+    },
+    {
+      "name": "boolean_selector",
+      "ecosystem": "Pub",
+      "version": "2.1.2"
+    },
+    {
+      "name": "build",
+      "ecosystem": "Pub",
+      "version": "4.0.7"
+    },
+    {
+      "name": "build_config",
+      "ecosystem": "Pub",
+      "version": "1.3.2"
+    },
+    {
+      "name": "build_daemon",
+      "ecosystem": "Pub",
+      "version": "4.1.6"
+    },
+    {
+      "name": "build_runner",
+      "ecosystem": "Pub",
+      "version": "2.15.1"
+    },
+    {
+      "name": "built_collection",
+      "ecosystem": "Pub",
+      "version": "5.1.1"
+    },
+    {
+      "name": "built_value",
+      "ecosystem": "Pub",
+      "version": "8.12.6"
+    },
+    {
+      "name": "characters",
+      "ecosystem": "Pub",
+      "version": "1.4.1"
+    },
+    {
+      "name": "charcode",
+      "ecosystem": "Pub",
+      "version": "1.4.0"
+    },
+    {
+      "name": "checked_yaml",
+      "ecosystem": "Pub",
+      "version": "2.0.4"
+    },
+    {
+      "name": "cli_util",
+      "ecosystem": "Pub",
+      "version": "0.5.2"
+    },
+    {
+      "name": "clock",
+      "ecosystem": "Pub",
+      "version": "1.1.2"
+    },
+    {
+      "name": "code_assets",
+      "ecosystem": "Pub",
+      "version": "1.2.1"
+    },
+    {
+      "name": "collection",
+      "ecosystem": "Pub",
+      "version": "1.19.1"
+    },
+    {
+      "name": "convert",
+      "ecosystem": "Pub",
+      "version": "3.1.2"
+    },
+    {
+      "name": "cross_file",
+      "ecosystem": "Pub",
+      "version": "0.3.5+4"
+    },
+    {
+      "name": "crypto",
+      "ecosystem": "Pub",
+      "version": "3.0.7"
+    },
+    {
+      "name": "cryptography",
+      "ecosystem": "Pub",
+      "version": "2.9.0"
+    },
+    {
+      "name": "dart_style",
+      "ecosystem": "Pub",
+      "version": "3.1.9"
+    },
+    {
+      "name": "dbus",
+      "ecosystem": "Pub",
+      "version": "0.7.14"
+    },
+    {
+      "name": "drift",
+      "ecosystem": "Pub",
+      "version": "2.34.3"
+    },
+    {
+      "name": "drift_dev",
+      "ecosystem": "Pub",
+      "version": "2.34.5"
+    },
+    {
+      "name": "fake_async",
+      "ecosystem": "Pub",
+      "version": "1.3.3"
+    },
+    {
+      "name": "ffi",
+      "ecosystem": "Pub",
+      "version": "2.2.0"
+    },
+    {
+      "name": "file",
+      "ecosystem": "Pub",
+      "version": "7.0.1"
+    },
+    {
+      "name": "file_picker",
+      "ecosystem": "Pub",
+      "version": "10.3.10"
+    },
+    {
+      "name": "fixnum",
+      "ecosystem": "Pub",
+      "version": "1.1.1"
+    },
+    {
+      "name": "flutter_lints",
+      "ecosystem": "Pub",
+      "version": "6.0.0"
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "ecosystem": "Pub",
+      "version": "2.0.35"
+    },
+    {
+      "name": "flutter_secure_storage",
+      "ecosystem": "Pub",
+      "version": "10.3.1"
+    },
+    {
+      "name": "flutter_secure_storage_darwin",
+      "ecosystem": "Pub",
+      "version": "0.3.2"
+    },
+    {
+      "name": "flutter_secure_storage_linux",
+      "ecosystem": "Pub",
+      "version": "3.0.1"
+    },
+    {
+      "name": "flutter_secure_storage_platform_interface",
+      "ecosystem": "Pub",
+      "version": "2.0.2"
+    },
+    {
+      "name": "flutter_secure_storage_web",
+      "ecosystem": "Pub",
+      "version": "2.1.1"
+    },
+    {
+      "name": "flutter_secure_storage_windows",
+      "ecosystem": "Pub",
+      "version": "4.1.0"
+    },
+    {
+      "name": "glob",
+      "ecosystem": "Pub",
+      "version": "2.1.3"
+    },
+    {
+      "name": "graphs",
+      "ecosystem": "Pub",
+      "version": "2.3.2"
+    },
+    {
+      "name": "hooks",
+      "ecosystem": "Pub",
+      "version": "2.0.2"
+    },
+    {
+      "name": "http_multi_server",
+      "ecosystem": "Pub",
+      "version": "3.2.2"
+    },
+    {
+      "name": "http_parser",
+      "ecosystem": "Pub",
+      "version": "4.1.2"
+    },
+    {
+      "name": "intl",
+      "ecosystem": "Pub",
+      "version": "0.20.3"
+    },
+    {
+      "name": "io",
+      "ecosystem": "Pub",
+      "version": "1.0.5"
+    },
+    {
+      "name": "jni",
+      "ecosystem": "Pub",
+      "version": "1.0.3"
+    },
+    {
+      "name": "jni_flutter",
+      "ecosystem": "Pub",
+      "version": "1.0.2"
+    },
+    {
+      "name": "jni_util",
+      "ecosystem": "Pub",
+      "version": "1.0.0"
+    },
+    {
+      "name": "json_annotation",
+      "ecosystem": "Pub",
+      "version": "4.12.0"
+    },
+    {
+      "name": "leak_tracker",
+      "ecosystem": "Pub",
+      "version": "11.0.2"
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "ecosystem": "Pub",
+      "version": "3.0.10"
+    },
+    {
+      "name": "leak_tracker_testing",
+      "ecosystem": "Pub",
+      "version": "3.0.2"
+    },
+    {
+      "name": "lints",
+      "ecosystem": "Pub",
+      "version": "6.1.0"
+    },
+    {
+      "name": "local_auth",
+      "ecosystem": "Pub",
+      "version": "3.0.2"
+    },
+    {
+      "name": "local_auth_android",
+      "ecosystem": "Pub",
+      "version": "2.0.9"
+    },
+    {
+      "name": "local_auth_darwin",
+      "ecosystem": "Pub",
+      "version": "2.0.3"
+    },
+    {
+      "name": "local_auth_platform_interface",
+      "ecosystem": "Pub",
+      "version": "1.1.0"
+    },
+    {
+      "name": "local_auth_windows",
+      "ecosystem": "Pub",
+      "version": "2.0.1"
+    },
+    {
+      "name": "logging",
+      "ecosystem": "Pub",
+      "version": "1.3.0"
+    },
+    {
+      "name": "matcher",
+      "ecosystem": "Pub",
+      "version": "0.12.19"
+    },
+    {
+      "name": "material_color_utilities",
+      "ecosystem": "Pub",
+      "version": "0.13.0"
+    },
+    {
+      "name": "meta",
+      "ecosystem": "Pub",
+      "version": "1.18.0"
+    },
+    {
+      "name": "mime",
+      "ecosystem": "Pub",
+      "version": "2.0.0"
+    },
+    {
+      "name": "mobile_scanner",
+      "ecosystem": "Pub",
+      "version": "7.4.0"
+    },
+    {
+      "name": "native_toolchain_c",
+      "ecosystem": "Pub",
+      "version": "0.19.2"
+    },
+    {
+      "name": "objective_c",
+      "ecosystem": "Pub",
+      "version": "9.5.0"
+    },
+    {
+      "name": "package_config",
+      "ecosystem": "Pub",
+      "version": "2.2.0"
+    },
+    {
+      "name": "path",
+      "ecosystem": "Pub",
+      "version": "1.9.1"
+    },
+    {
+      "name": "path_provider",
+      "ecosystem": "Pub",
+      "version": "2.1.6"
+    },
+    {
+      "name": "path_provider_android",
+      "ecosystem": "Pub",
+      "version": "2.3.1"
+    },
+    {
+      "name": "path_provider_foundation",
+      "ecosystem": "Pub",
+      "version": "2.6.0"
+    },
+    {
+      "name": "path_provider_linux",
+      "ecosystem": "Pub",
+      "version": "2.2.2"
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "ecosystem": "Pub",
+      "version": "2.1.3"
+    },
+    {
+      "name": "path_provider_windows",
+      "ecosystem": "Pub",
+      "version": "2.3.0"
+    },
+    {
+      "name": "petitparser",
+      "ecosystem": "Pub",
+      "version": "7.0.2"
+    },
+    {
+      "name": "platform",
+      "ecosystem": "Pub",
+      "version": "3.1.6"
+    },
+    {
+      "name": "plugin_platform_interface",
+      "ecosystem": "Pub",
+      "version": "2.1.8"
+    },
+    {
+      "name": "pointycastle",
+      "ecosystem": "Pub",
+      "version": "4.0.0"
+    },
+    {
+      "name": "pool",
+      "ecosystem": "Pub",
+      "version": "1.5.2"
+    },
+    {
+      "name": "pub_semver",
+      "ecosystem": "Pub",
+      "version": "2.2.0"
+    },
+    {
+      "name": "pubspec_parse",
+      "ecosystem": "Pub",
+      "version": "1.5.0"
+    },
+    {
+      "name": "qr",
+      "ecosystem": "Pub",
+      "version": "3.0.2"
+    },
+    {
+      "name": "qr_flutter",
+      "ecosystem": "Pub",
+      "version": "4.1.0"
+    },
+    {
+      "name": "recase",
+      "ecosystem": "Pub",
+      "version": "4.1.0"
+    },
+    {
+      "name": "record_use",
+      "ecosystem": "Pub",
+      "version": "0.6.0"
+    },
+    {
+      "name": "shelf",
+      "ecosystem": "Pub",
+      "version": "1.4.2"
+    },
+    {
+      "name": "shelf_web_socket",
+      "ecosystem": "Pub",
+      "version": "3.0.0"
+    },
+    {
+      "name": "source_gen",
+      "ecosystem": "Pub",
+      "version": "4.2.4"
+    },
+    {
+      "name": "source_span",
+      "ecosystem": "Pub",
+      "version": "1.10.2"
+    },
+    {
+      "name": "sqlite3",
+      "ecosystem": "Pub",
+      "version": "3.5.0"
+    },
+    {
+      "name": "sqlparser",
+      "ecosystem": "Pub",
+      "version": "0.45.0"
+    },
+    {
+      "name": "stack_trace",
+      "ecosystem": "Pub",
+      "version": "1.12.1"
+    },
+    {
+      "name": "stream_channel",
+      "ecosystem": "Pub",
+      "version": "2.1.4"
+    },
+    {
+      "name": "stream_transform",
+      "ecosystem": "Pub",
+      "version": "2.1.1"
+    },
+    {
+      "name": "string_scanner",
+      "ecosystem": "Pub",
+      "version": "1.4.1"
+    },
+    {
+      "name": "term_glyph",
+      "ecosystem": "Pub",
+      "version": "1.2.2"
+    },
+    {
+      "name": "test_api",
+      "ecosystem": "Pub",
+      "version": "0.7.11"
+    },
+    {
+      "name": "typed_data",
+      "ecosystem": "Pub",
+      "version": "1.4.0"
+    },
+    {
+      "name": "uuid",
+      "ecosystem": "Pub",
+      "version": "4.6.0"
+    },
+    {
+      "name": "vector_math",
+      "ecosystem": "Pub",
+      "version": "2.2.0"
+    },
+    {
+      "name": "vm_service",
+      "ecosystem": "Pub",
+      "version": "15.2.0"
+    },
+    {
+      "name": "watcher",
+      "ecosystem": "Pub",
+      "version": "1.2.1"
+    },
+    {
+      "name": "web",
+      "ecosystem": "Pub",
+      "version": "1.1.1"
+    },
+    {
+      "name": "web_socket",
+      "ecosystem": "Pub",
+      "version": "1.0.1"
+    },
+    {
+      "name": "web_socket_channel",
+      "ecosystem": "Pub",
+      "version": "3.0.3"
+    },
+    {
+      "name": "win32",
+      "ecosystem": "Pub",
+      "version": "5.15.0"
+    },
+    {
+      "name": "xdg_directories",
+      "ecosystem": "Pub",
+      "version": "1.1.0"
+    },
+    {
+      "name": "xml",
+      "ecosystem": "Pub",
+      "version": "6.6.1"
+    },
+    {
+      "name": "yaml",
+      "ecosystem": "Pub",
+      "version": "3.1.3"
+    }
+  ]
+}

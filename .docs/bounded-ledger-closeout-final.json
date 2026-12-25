@@ -1,0 +1,70 @@
+{
+  "changed": [
+    {
+      "before": "3389954755c81be29039697ea3373c4cea70a7c76eb532606ea5ba5203c2c339",
+      "after": "3eeda2c8508f0fce65aa152242af82279ca5a131eabed4f158f737804b39eadf",
+      "path": ".docs/bounded-ledger-reads-worklog.md"
+    },
+    {
+      "before": "b37090b3526c7772a131c66b9b1aa45d8e9590673b81032649137ff3c8edba52",
+      "after": "1e2f6020c3eb4b5f75988f39d82842c8262699449ccfdb15bbd36685b02ec08d",
+      "path": ".docs/LARGE_LEDGER_PERFORMANCE.md"
+    },
+    {
+      "before": "a0d1ebac40d6a97f5767ff3694c3efa7fdc730ab7ea751f841c9d68271f82b8c",
+      "after": "6e47240fce637ff7bc69392c6f53d34cbc2a9754600cb12db7e27e82f069b5da",
+      "path": ".docs/specs/2026-09-21-large-ledger-and-release-readiness-design.md"
+    },
+    {
+      "before": "e1da33b8171b2d36e63e78c3a9582df2093f4c611c6d8e8d0a840435af0d0eda",
+      "after": "5d533cf7c33f14886e00ea23497773bfc928d58cf9466d6dd2cc130a6366cfe1",
+      "path": ".docs/VERIFICATION.md"
+    },
+    {
+      "before": "1211f6b2fa9946ad64a296e819445d2d848d569408072946315f58aa87f19c62",
+      "after": "99ce2eec2c9608f79930d029d9bcd0e47cf0e4ed320f9746249a51d95bdf2d23",
+      "path": "tool/ledger_read_previews_test.dart"
+    }
+  ],
+  "newFiles": [
+    ".docs/bounded-ledger-closeout-visuals.log",
+    ".docs/bounded-ledger-closeout-visuals-final.log",
+    ".docs/bounded-ledger-closeout-checks.log",
+    ".docs/bounded-ledger-closeout-checks-final.log",
+    ".docs/bounded-ledger-closeout-before.json",
+    ".docs/bounded-ledger-closeout-artifacts.json",
+    "build/ledger-read-previews/closeout-2026-09-22-final/accounts.png",
+    "build/ledger-read-previews/closeout-2026-09-22-final/home.png",
+    "build/ledger-read-previews/closeout-2026-09-22-final/loans.png",
+    "build/ledger-read-previews/closeout-2026-09-22-final/planning.png",
+    "build/ledger-read-previews/closeout-2026-09-22-final/reports.png",
+    "build/ledger-read-previews/closeout-2026-09-22-final/transactions.png"
+  ],
+  "existingFiles": 591,
+  "unchanged": 586,
+  "acceptance": "Deliverable A remains Complete / Accepted",
+  "verification": {
+    "ordinaryTests": 349,
+    "analyzer": "No issues found",
+    "dependencyLock": "pub get --enforce-lockfile passed; pubspec.lock unchanged",
+    "checksLog": ".docs/bounded-ledger-closeout-checks-final.log",
+    "visualTests": 23,
+    "existingGoldenComparisons": 6,
+    "goldenMastersChanged": false,
+    "visualLog": ".docs/bounded-ledger-closeout-visuals-final.log",
+    "screensInspected": [
+      "Home",
+      "Transactions",
+      "Reports",
+      "Planning/budgets",
+      "Loans",
+      "Accounts"
+    ],
+    "visualLimit": "Known filled-button test-font blocks remain; no physical-device/font-rendering acceptance.",
+    "release": "Existing successful Windows release / Android debug gate checked; 8 inventory inputs, 17 artifacts and 15 ZIP files verified. Builds not rerun for documentation/preview-only changes.",
+    "benchmarkRerun": false,
+    "gitDiff": "Unavailable: no Git repository; hash-based local scope comparison instead."
+  },
+  "preservationPassed": true,
+  "scope": "B/C/D/E untouched; no product/benchmark changes. New closeout evidence only beyond the five listed existing-file edits."
+}

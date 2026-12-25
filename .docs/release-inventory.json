@@ -1,0 +1,951 @@
+{
+  "format": "justnumbers-local-release-inventory-v1",
+  "generatedAtUtc": "2026-09-22T15:48:54.652492Z",
+  "toolchain": {
+    "flutterVersion": "3.47.2",
+    "frameworkRevision": "d3b14c876900e553bc736ca19295fc09e3853e8e",
+    "dartSdkVersion": "3.13.2",
+    "channel": "stable",
+    "notes": "Isolated SDK: .toolchains/flutter-3.47.2, official tag 3.47.2. Shared SDK is unchanged. Change deliberately with full native builds and regression tests."
+  },
+  "hostDatabaseEngine": {
+    "sqlite": "3.53.4",
+    "sqlcipher": "4.19.0 community",
+    "cipherProvider": "openssl",
+    "cipherProviderVersion": "OpenSSL 3.6.4 25 Aug 2026",
+    "scope": "Host Dart native asset; mobile binaries still require device verification."
+  },
+  "historicalDiagnosticsExcludedFromDistribution": [
+    "build/windows/x64/runner/Release/NONE"
+  ],
+  "limitations": [
+    "Local unsigned Windows and Android debug artifacts only.",
+    "Flutter plugins/native Gradle, CocoaPods and binary components require separate review.",
+    "This inventory is not a complete SBOM, signature or proof of no vulnerabilities."
+  ],
+  "inputs": [
+    {
+      "path": "pubspec.yaml",
+      "bytes": 4426,
+      "sha256": "1fae9509a249e79cf83e3ecb43887a6f0e3b933cdf3b50533e35ff7250a8dfe2"
+    },
+    {
+      "path": "pubspec.lock",
+      "bytes": 26421,
+      "sha256": "29818be69abaeff8b46f7e586c9840b50c9ff104dd5e01f3913d5c56b0c5650e"
+    },
+    {
+      "path": "toolchain.lock.json",
+      "bytes": 321,
+      "sha256": "1d4694a8e941eaeae45e1984559b53fdabebc4f7735c27b13191f19c4ba2b9a3"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "bytes": 3328,
+      "sha256": "2c0eaf2669b8456677923988e65cbb9bc5239d0f08133ae2a849f35653ffee95"
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "bytes": 1236,
+      "sha256": "69a91f3ca90d5efe02be123f7d584649d78dd8dba4a65fb040ee906f6bd2c4b8"
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "bytes": 797,
+      "sha256": "d6b16579d5f6a6066cc22323c4e34adb82020f7b75378bffed7f0358bc949ce3"
+    },
+    {
+      "path": "android/gradle.properties",
+      "bytes": 348,
+      "sha256": "3e1aac18e3cffe07c7f94436698fd1deab263b1a638535d9e8e2e0c3d0f02dab"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 207,
+      "sha256": "670071e5c2e25f86f82bc9db52f5d8d7c8f7b1788686a9d4c967753c69d9a2b4"
+    }
+  ],
+  "dartPackages": [
+    {
+      "name": "_fe_analyzer_shared",
+      "version": "100.0.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "cd6add6f846f35fb79f3c315296703c1a24f3cfd7f4739d91a74961c1c7e9f1b"
+    },
+    {
+      "name": "analyzer",
+      "version": "13.0.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "6ba98576948803398b69e3a444df24eacdbe12ed699c7014e120ea38552debbf"
+    },
+    {
+      "name": "args",
+      "version": "2.7.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04"
+    },
+    {
+      "name": "async",
+      "version": "2.13.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37"
+    },
+    {
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea"
+    },
+    {
+      "name": "build",
+      "version": "4.0.7",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "45d14a0fb23e018d8287c32fc98d726ce466b231928ed9b9200f29bd3ccd39ae"
+    },
+    {
+      "name": "build_config",
+      "version": "1.3.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "94eaf6708fe64408c632ef2689ca3777b112f9421306ccf4f8c84d7c5c9f83f8"
+    },
+    {
+      "name": "build_daemon",
+      "version": "4.1.6",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "e1d40ef3f7934986d5da2271b1ba07794921ce263e44d622fb6c406d76589e33"
+    },
+    {
+      "name": "build_runner",
+      "version": "2.15.1",
+      "source": "hosted",
+      "scope": "direct dev",
+      "archiveSha256": "5367e521935b102bdf1e735d2aab461e36b2edca6517662d088dd04cc39f8d16"
+    },
+    {
+      "name": "built_collection",
+      "version": "5.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "376e3dd27b51ea877c28d525560790aee2e6fbb5f20e2f85d5081027d94e2100"
+    },
+    {
+      "name": "built_value",
+      "version": "8.12.6",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "34e4067d30ce212937df995f03b69992eea683539ceeac7f679a1f1eba055b56"
+    },
+    {
+      "name": "characters",
+      "version": "1.4.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b"
+    },
+    {
+      "name": "charcode",
+      "version": "1.4.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "fb0f1107cac15a5ea6ef0a6ef71a807b9e4267c713bb93e00e92d737cc8dbd8a"
+    },
+    {
+      "name": "checked_yaml",
+      "version": "2.0.4",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "959525d3162f249993882720d52b7e0c833978df229be20702b33d48d91de70f"
+    },
+    {
+      "name": "cli_util",
+      "version": "0.5.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "71e43f1976c3eae2d9468a5b4d6600bf8cae61508b87f27fa1799228935d48ab"
+    },
+    {
+      "name": "clock",
+      "version": "1.1.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b"
+    },
+    {
+      "name": "code_assets",
+      "version": "1.2.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8"
+    },
+    {
+      "name": "collection",
+      "version": "1.19.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
+    },
+    {
+      "name": "convert",
+      "version": "3.1.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68"
+    },
+    {
+      "name": "cross_file",
+      "version": "0.3.5+4",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "92c9c43c383bfa1c32079d3bc492d55d6d4318044b7b47edaff8971cbb555c51"
+    },
+    {
+      "name": "crypto",
+      "version": "3.0.7",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf"
+    },
+    {
+      "name": "cryptography",
+      "version": "2.9.0",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "3eda3029d34ec9095a27a198ac9785630fe525c0eb6a49f3d575272f8e792ef0"
+    },
+    {
+      "name": "dart_style",
+      "version": "3.1.9",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "59d53ef8eaed9d288ed9767618e2b31c4fa0383a127db59d5eb2e737a7638a60"
+    },
+    {
+      "name": "dbus",
+      "version": "0.7.14",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "0ce9b0a839e6dee59a37a623d2fc26a35bbbe6404213e419b0d6411023d62645"
+    },
+    {
+      "name": "drift",
+      "version": "2.34.3",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "3a3f1f6f905037d7426e4c445854139fd6a3d592135f7c96d7931682b73d16f4"
+    },
+    {
+      "name": "drift_dev",
+      "version": "2.34.5",
+      "source": "hosted",
+      "scope": "direct dev",
+      "archiveSha256": "735aad3c34215805c66bd518c8812fa4f83b5534b2c13c4092c970c04a7e9983"
+    },
+    {
+      "name": "fake_async",
+      "version": "1.3.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
+    },
+    {
+      "name": "ffi",
+      "version": "2.2.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"
+    },
+    {
+      "name": "file",
+      "version": "7.0.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4"
+    },
+    {
+      "name": "file_picker",
+      "version": "11.0.3",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "29cc1fdb20613876cc7afc529738c1c0f11a9ca159b010edad0c566ac330847e"
+    },
+    {
+      "name": "fixnum",
+      "version": "1.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be"
+    },
+    {
+      "name": "flutter",
+      "version": "0.0.0",
+      "source": "sdk",
+      "scope": "direct main"
+    },
+    {
+      "name": "flutter_lints",
+      "version": "6.0.0",
+      "source": "hosted",
+      "scope": "direct dev",
+      "archiveSha256": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1"
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "3854fe5e3bff0b113c658f260b90c95dea17c92db0f2addeac2e343dd9969785"
+    },
+    {
+      "name": "flutter_secure_storage",
+      "version": "10.3.4",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "fe638107c5f69119156ada2db5a57734385fac3f64430bd7252a00d3ead2ca4b"
+    },
+    {
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.3.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "82329fa5cdf343773b1b6897dea959105a29f092454259edff92f9f6637e8149"
+    },
+    {
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "a5f35ddab43cf5c8215d2feb4ce1957851f28c5c37e6f04335066a0602087bf5"
+    },
+    {
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "06686df417f34fe9f963ed217b7fdce250e2f637ddd6c374d7eb054549770633"
+    },
+    {
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c"
+    },
+    {
+      "name": "flutter_secure_storage_windows",
+      "version": "4.1.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "3b7c8e068875dfd46719ff57c90d8c459c87f2302ed6b00ff006b3c9fcad1613"
+    },
+    {
+      "name": "flutter_test",
+      "version": "0.0.0",
+      "source": "sdk",
+      "scope": "direct dev"
+    },
+    {
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
+      "source": "sdk",
+      "scope": "transitive"
+    },
+    {
+      "name": "glob",
+      "version": "2.1.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "c3f1ee72c96f8f78935e18aa8cecced9ab132419e8625dc187e1c2408efc20de"
+    },
+    {
+      "name": "graphs",
+      "version": "2.3.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "741bbf84165310a68ff28fe9e727332eef1407342fca52759cb21ad8177bb8d0"
+    },
+    {
+      "name": "hooks",
+      "version": "2.2.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "eaac480a35ec0814146c2c48d96aaa829e0e44a7662c88ae84c9edf4bc35651f"
+    },
+    {
+      "name": "http_multi_server",
+      "version": "3.2.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "aa6199f908078bb1c5efb8d8638d4ae191aac11b311132c3ef48ce352fb52ef8"
+    },
+    {
+      "name": "http_parser",
+      "version": "4.1.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+    },
+    {
+      "name": "intl",
+      "version": "0.20.3",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+    },
+    {
+      "name": "io",
+      "version": "1.0.5",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "dfd5a80599cf0165756e3181807ed3e77daf6dd4137caaad72d0b7931597650b"
+    },
+    {
+      "name": "jni",
+      "version": "1.0.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "f038e58b4dc2c9037f50e233175086337e0b305e356d28211bf55f21c504cbd3"
+    },
+    {
+      "name": "jni_flutter",
+      "version": "1.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "7b717011ea40d04fd47c2731d3d1d36eb99eba3435c2753d62489e8c3c9991d5"
+    },
+    {
+      "name": "jni_util",
+      "version": "1.0.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f"
+    },
+    {
+      "name": "json_annotation",
+      "version": "4.12.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "2a743920d81b7910627f68ee2c9ac1fc0bfee32b9fc3403587d7c6791ca12f80"
+    },
+    {
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de"
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1"
+    },
+    {
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1"
+    },
+    {
+      "name": "lints",
+      "version": "6.1.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df"
+    },
+    {
+      "name": "local_auth",
+      "version": "3.0.2",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "ecf24edf2283c509ecd217e3595f6f71034b68888d28ad1dae6bfa0857b816ac"
+    },
+    {
+      "name": "local_auth_android",
+      "version": "2.0.9",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "fdb936d59ab945c7af297defd67bd1ed87b11b6db1bc16d01e94677a8f1c38ec"
+    },
+    {
+      "name": "local_auth_darwin",
+      "version": "2.0.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "a8c3d4e17454111f7fd31ff72a31222359f6059f7fe956c2dcfe0f88f49826d4"
+    },
+    {
+      "name": "local_auth_platform_interface",
+      "version": "1.1.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "f98b8e388588583d3f781f6806e4f4c9f9e189d898d27f0c249b93a1973dd122"
+    },
+    {
+      "name": "local_auth_windows",
+      "version": "2.0.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "be12c5b8ba5e64896983123655c5f67d2484ecfcc95e367952ad6e3bff94cb16"
+    },
+    {
+      "name": "logging",
+      "version": "1.3.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61"
+    },
+    {
+      "name": "matcher",
+      "version": "0.12.20",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
+    },
+    {
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
+    },
+    {
+      "name": "meta",
+      "version": "1.19.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
+    },
+    {
+      "name": "mime",
+      "version": "2.0.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6"
+    },
+    {
+      "name": "mobile_scanner",
+      "version": "7.4.2",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "5a51ea79f0cf8293f616a5d08baae185b59b5e6bb24df01f2a63037ade0bade0"
+    },
+    {
+      "name": "native_toolchain_c",
+      "version": "0.19.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "f9c168717100ae6d9fee9ffb0be379bf1f8b26b0f6bcbd4fdddcd931993a6a72"
+    },
+    {
+      "name": "objective_c",
+      "version": "9.5.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "b7fb95a6d9a4f009edd63dc5ac69f07420b23a16161c6dd8660290b59c602e8e"
+    },
+    {
+      "name": "package_config",
+      "version": "2.2.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "f096c55ebb7deb7e384101542bfba8c52696c1b56fca2eb62827989ef2353bbc"
+    },
+    {
+      "name": "path",
+      "version": "1.9.1",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
+    },
+    {
+      "name": "path_provider",
+      "version": "2.1.6",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825"
+    },
+    {
+      "name": "path_provider_android",
+      "version": "2.3.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd"
+    },
+    {
+      "name": "path_provider_foundation",
+      "version": "2.6.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699"
+    },
+    {
+      "name": "path_provider_linux",
+      "version": "2.2.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16"
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "version": "2.1.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
+    },
+    {
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7"
+    },
+    {
+      "name": "petitparser",
+      "version": "7.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675"
+    },
+    {
+      "name": "platform",
+      "version": "3.1.6",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984"
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02"
+    },
+    {
+      "name": "pointycastle",
+      "version": "4.0.0",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
+    },
+    {
+      "name": "pool",
+      "version": "1.5.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "978783255c543aa3586a1b3c21f6e9d720eb315376a915872c61ef8b5c20177d"
+    },
+    {
+      "name": "pub_semver",
+      "version": "2.2.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585"
+    },
+    {
+      "name": "pubspec_parse",
+      "version": "1.5.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "0560ba233314abbed0a48a2956f7f022cce7c3e1e73df540277da7544cad4082"
+    },
+    {
+      "name": "qr",
+      "version": "3.0.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "5a1d2586170e172b8a8c8470bbbffd5eb0cd38a66c0d77155ea138d3af3a4445"
+    },
+    {
+      "name": "qr_flutter",
+      "version": "4.1.0",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "5095f0fc6e3f71d08adef8feccc8cea4f12eec18a2e31c2e8d82cb6019f4b097"
+    },
+    {
+      "name": "recase",
+      "version": "4.1.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "e4eb4ec2dcdee52dcf99cb4ceabaffc631d7424ee55e56f280bc039737f89213"
+    },
+    {
+      "name": "record_use",
+      "version": "1.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2"
+    },
+    {
+      "name": "shelf",
+      "version": "1.4.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "e7dd780a7ffb623c57850b33f43309312fc863fb6aa3d276a754bb299839ef12"
+    },
+    {
+      "name": "shelf_web_socket",
+      "version": "3.0.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "3632775c8e90d6c9712f883e633716432a27758216dfb61bd86a8321c0580925"
+    },
+    {
+      "name": "sky_engine",
+      "version": "0.0.0",
+      "source": "sdk",
+      "scope": "transitive"
+    },
+    {
+      "name": "source_gen",
+      "version": "4.2.4",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "a603f1fb984a7391ae5978d1b92bfaaa08b350dca5c825256f925818f7943bf5"
+    },
+    {
+      "name": "source_span",
+      "version": "1.10.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
+    },
+    {
+      "name": "sqlite3",
+      "version": "3.6.0",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "fa3fd961e83b2dca8890a7b1014ab1226831d2b5908067c0ab7f385ffb655caf"
+    },
+    {
+      "name": "sqlparser",
+      "version": "0.45.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "772bb2f6f5bce0631a60f26b57d6e8882e1105c22345b05c163ee6ee5d7ba32d"
+    },
+    {
+      "name": "stack_trace",
+      "version": "1.12.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1"
+    },
+    {
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d"
+    },
+    {
+      "name": "stream_transform",
+      "version": "2.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "ad47125e588cfd37a9a7f86c7d6356dde8dfe89d071d293f80ca9e9273a33871"
+    },
+    {
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43"
+    },
+    {
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e"
+    },
+    {
+      "name": "test_api",
+      "version": "0.7.12",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+    },
+    {
+      "name": "typed_data",
+      "version": "1.4.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006"
+    },
+    {
+      "name": "uuid",
+      "version": "4.6.0",
+      "source": "hosted",
+      "scope": "direct main",
+      "archiveSha256": "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+    },
+    {
+      "name": "vector_math",
+      "version": "2.4.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+    },
+    {
+      "name": "vm_service",
+      "version": "15.2.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "0016aef94fc66495ac78af5859181e3f3bf2026bd8eecc72b9565601e19ab360"
+    },
+    {
+      "name": "watcher",
+      "version": "1.2.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "1398c9f081a753f9226febe8900fce8f7d0a67163334e1c94a2438339d79d635"
+    },
+    {
+      "name": "web",
+      "version": "1.1.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a"
+    },
+    {
+      "name": "web_socket",
+      "version": "1.0.1",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c"
+    },
+    {
+      "name": "web_socket_channel",
+      "version": "3.0.3",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8"
+    },
+    {
+      "name": "win32",
+      "version": "5.15.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e"
+    },
+    {
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "source": "hosted",
+      "scope": "transitive",
+      "archiveSha256": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15"
+    },
+    {
+      "name": "xml",
+      "version": "6.6.1",
+      "source": "hosted",
+      "scope": "direct dev",
+      "archiveSha256": "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025"
+    },
+    {
+      "name": "yaml",
+      "version": "3.1.3",
+      "source": "hosted",
+      "scope": "direct dev",
+      "archiveSha256": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "build/windows/x64/runner/Release/data/app.so",
+      "bytes": 8569736,
+      "sha256": "1e55a1a79487e562684fe94d99069c8c585baa4be13c65c5896d5c4f4e5b5542"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/AssetManifest.bin",
+      "bytes": 2,
+      "sha256": "f566cc6fccc657365c0197accf3a7d6f80f85209ff666ff774f4dcbc524aa842"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/FontManifest.json",
+      "bytes": 82,
+      "sha256": "28b1eb2b3d2e1ad60b8c8b0f9100b1ccbf492f7fa97f5bebb51ea97e73926e7d"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/NOTICES.Z",
+      "bytes": 108790,
+      "sha256": "ca3ac5ce8f1081153a93d4a637d403fa5dee3141eedf908480d3e1e58de7e7a7"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/NativeAssetsManifest.json",
+      "bytes": 133,
+      "sha256": "102f582ac604e77edd2f51b9b6f01c5f02c4066e44d76e42ac6a0f24ec764d90"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/fonts/MaterialIcons-Regular.otf",
+      "bytes": 14164,
+      "sha256": "7409a5d43b34ff5e8341d32ea88978a3b661d59e5c351a7403c131405e66ef2e"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/shaders/ink_sparkle.frag",
+      "bytes": 21856,
+      "sha256": "1fe8436a743884cb65078fe8c7b38e18f5365f2a2961270916f426fd13c604af"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/flutter_assets/shaders/stretch_effect.frag",
+      "bytes": 17616,
+      "sha256": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/data/icudtl.dat",
+      "bytes": 864880,
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/flutter_secure_storage_windows_plugin.dll",
+      "bytes": 159744,
+      "sha256": "e0087fb1b9cb34d9403dcb4d39d2cabf49753ebfbf37fdcbf2daf466d08aa1f1"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/flutter_windows.dll",
+      "bytes": 21274112,
+      "sha256": "58aacd64492877c08a4b9566d2d9bd53cd475d31eb8d42b34f2a035e64a326e2"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/justnumbers.exe",
+      "bytes": 124928,
+      "sha256": "36b52cb9405f34845b874b800b1a084a58a4a56267b0ead4e94b3bde58ca6fe9"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/local_auth_windows_plugin.dll",
+      "bytes": 178176,
+      "sha256": "db06c629d28d721638461f07edc2e9c8d5db7e2f70eb189ffca4cbac7a08f28a"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/native_assets.json",
+      "bytes": 189,
+      "sha256": "94f92c4f6222774dc88fc4eee4676b048f78d878e1fb8eb61de8b7c0762e84e6"
+    },
+    {
+      "path": "build/windows/x64/runner/Release/sqlcipher.dll",
+      "bytes": 4746752,
+      "sha256": "4da12fe34e8b6f3efeff9131d60ee28fb30091c481a7565d4bdf756870935283"
+    },
+    {
+      "path": "build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 222594384,
+      "sha256": "252db56d6e3c281cbb67f2bf5149955915472d56d79221b5756e3202054a71de"
+    },
+    {
+      "path": "build/packages/JustNumbers-windows-unsigned.zip",
+      "bytes": 15214614,
+      "sha256": "98a17343dc538784058ad2a10ff47462c23ce957794ce92962dfc7591b62ed25"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "generatedAtUtc": "2026-09-19T16:20:36.415814Z",
+  "mode": "Flutter test JIT; SQLCipher background isolate on temporary disk",
+  "limitations": [
+    "Synthetic batched rows bypass per-entry validation/journaling costs.",
+    "Journal payloads are sized realistically but hashes are fixture values; not an import/replay benchmark.",
+    "Not physical-device frame-rate, cold-start or power-loss measurements."
+  ],
+  "results": [
+    {
+      "entries": 10000,
+      "seedMs": 770.783,
+      "controllerReloadMs": 432.257,
+      "dashboard20ReadsMs": 2700.125,
+      "categoryBudgetsMs": 3909.445,
+      "searchMs": 2.44,
+      "snapshotBytes": 18445509,
+      "snapshotMs": 493.924,
+      "syncBatchBytes": 9752587,
+      "syncChanges": 10060,
+      "syncBatchMs": 271.742,
+      "backupBytes": 24594248,
+      "backupStatus": "ok",
+      "backupMs": 4027.198,
+      "rssBytes": 472485888,
+      "maxRssBytes": 472494080,
+      "databaseBytes": 11714560
+    },
+    {
+      "entries": 100000,
+      "seedMs": 7247.141,
+      "controllerReloadMs": 4279.03,
+      "dashboard20ReadsMs": 27842.917,
+      "categoryBudgetsMs": 38764.294,
+      "searchMs": 7.108,
+      "snapshotBytes": 184483170,
+      "snapshotMs": 4646.166,
+      "syncBatchBytes": 97587388,
+      "syncChanges": 100060,
+      "syncBatchMs": 2667.689,
+      "backupStatus": "Backup exceeds the supported 64 MiB size.",
+      "backupMs": 19324.076,
+      "rssBytes": 1992740864,
+      "maxRssBytes": 1992740864,
+      "databaseBytes": 134111232
+    }
+  ]
+}

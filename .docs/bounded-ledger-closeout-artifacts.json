@@ -1,0 +1,145 @@
+{
+  "artifacts": [
+    {
+      "path": "ledger-baseline-10000-interrupt.json",
+      "passed": true,
+      "sourceSha256": "59d6fae8776e9489f8ba19e2a7c822106e876475ef93519b8c72340dffa3287b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-10000-resume.json",
+      "passed": true,
+      "sourceSha256": "59d6fae8776e9489f8ba19e2a7c822106e876475ef93519b8c72340dffa3287b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-10000-run1.json",
+      "passed": true,
+      "sourceSha256": "59d6fae8776e9489f8ba19e2a7c822106e876475ef93519b8c72340dffa3287b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-10000-run2.json",
+      "passed": true,
+      "sourceSha256": "59d6fae8776e9489f8ba19e2a7c822106e876475ef93519b8c72340dffa3287b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-10000-run3.json",
+      "passed": true,
+      "sourceSha256": "59d6fae8776e9489f8ba19e2a7c822106e876475ef93519b8c72340dffa3287b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-100000-interrupt.json",
+      "passed": true,
+      "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-100000-resume.json",
+      "passed": true,
+      "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-100000-run1.json",
+      "passed": true,
+      "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-100000-run2.json",
+      "passed": true,
+      "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-baseline-100000-run3.json",
+      "passed": true,
+      "sourceSha256": "f827ee9341897b8fc6b4be8a597d4c3730a408bac88606d140b4402e21c0413b",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-loan100k-measure.json",
+      "passed": true,
+      "sourceSha256": "6bccda1885e9c7818d5346fbd26dfd73a18276e721fe135611c18b3eec4cf03a",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-10000-run1.json",
+      "passed": true,
+      "sourceSha256": "d7a904d8a53af2cddc6265d6c7064a61c5d88c355571883ccc3ccd0063c56c74",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-10000-run2.json",
+      "passed": true,
+      "sourceSha256": "d7a904d8a53af2cddc6265d6c7064a61c5d88c355571883ccc3ccd0063c56c74",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-10000-run3.json",
+      "passed": true,
+      "sourceSha256": "d7a904d8a53af2cddc6265d6c7064a61c5d88c355571883ccc3ccd0063c56c74",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-100000-run1.json",
+      "passed": true,
+      "sourceSha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-100000-run2.json",
+      "passed": true,
+      "sourceSha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+      "workingCopyPresent": true
+    },
+    {
+      "path": "ledger-reads-100000-run3.json",
+      "passed": true,
+      "sourceSha256": "188fe31f7e1baf86b6768f6b22f6a178c69af6c7ce152f1f0d0e1851c376e751",
+      "workingCopyPresent": true
+    }
+  ],
+  "primaryMeasurements": [
+    {
+      "family": "reads",
+      "size": 10000,
+      "runs": 3,
+      "medianMs": 13021.944
+    },
+    {
+      "family": "reads",
+      "size": 100000,
+      "runs": 3,
+      "medianMs": 116595.78
+    },
+    {
+      "family": "baseline",
+      "size": 10000,
+      "runs": 3,
+      "medianMs": 22980.494
+    },
+    {
+      "family": "baseline",
+      "size": 100000,
+      "runs": 3,
+      "medianMs": 191901.81
+    }
+  ],
+  "notes": [
+    "Existing JSON assertions, retained source/DDL hashes, counts and runner/log behavior cross-checked; benchmarks not rerun.",
+    "Original interrupted checksum is a historical checkpoint: resume intentionally changed that same working database. Its pre-resume hash was asserted by the runner, not claimed as its current hash.",
+    "100k loan result records source hash and canonical record integrity, not a post-mutation whole-file output hash."
+  ],
+  "releaseInventoryVerification": {
+    "inputs": 8,
+    "artifacts": 17,
+    "zipEntries": 15,
+    "resolvedDartPackages": 114,
+    "passed": true,
+    "method": "Read-only SHA-256 and byte-length verification against release-inventory.json; ZIP entry set and decompressed bytes match inventoried Windows files. No artifacts rebuilt or overwritten."
+  }
+}

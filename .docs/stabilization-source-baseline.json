@@ -1,0 +1,183 @@
+{
+  "format": "justnumbers-stabilization-baseline-v1",
+  "capturedDate": "2026-09-18",
+  "scope": "Production Dart sources (excluding generated Drift), dependency files, selected platform/security configuration. Reference hashes only; not a data backup or Git history.",
+  "files": [
+    {
+      "path": "analysis_options.yaml",
+      "sha256": "b63207cf529949ec4727b68c23dbb38ce255b6f6f4ae1effcb5c1dcf2852d238"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "8995e8d7358af2472530134d3fe1652a831d09d20a669aaf986c9d6d8b817fc5"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "18675f1a209c0e154ae426fbc2f9895b220d081d0829d49a7753717786ce8163"
+    },
+    {
+      "path": "ios/Runner/AppDelegate.swift",
+      "sha256": "a82cf9fbbc2cb4fc35b779168f29002eab7fcc79f7c743f1842ad348a288306c"
+    },
+    {
+      "path": "ios/Runner/Info.plist",
+      "sha256": "461c5f75c918f1ca5d09ea457a92d9f46cc1d32f75f86f2b527dca1a581b9eed"
+    },
+    {
+      "path": "ios/Runner/SceneDelegate.swift",
+      "sha256": "3f38902dab3c0c8eddd276827fc4de510e7669c02114aa6febe5c60dbca8247a"
+    },
+    {
+      "path": "lib/application/app_controller.dart",
+      "sha256": "ca0633edfbc9f2ce49e9406179cc3df9f186da47a7a389f8f9ab487814c3ecda"
+    },
+    {
+      "path": "lib/application/encrypted_backup_service.dart",
+      "sha256": "71e94cb4eab103abc0675ef0e83a16306ea0fd64244b5643ed2af1677005d966"
+    },
+    {
+      "path": "lib/core/loan_calculator.dart",
+      "sha256": "84ca2c9aaed0ec03cc294632fb73a98cd3dd4bf8ba06457a99193328a061ae73"
+    },
+    {
+      "path": "lib/core/money.dart",
+      "sha256": "5427f3162b52037cbcc14b963200d90327377b82385fe33966809c979a16a44f"
+    },
+    {
+      "path": "lib/core/planning.dart",
+      "sha256": "7444ef112b65891e41b4ea1a52e908f45d4738545863a833072b6890846b2b7c"
+    },
+    {
+      "path": "lib/data/database.dart",
+      "sha256": "fb4497886f3aaa045e5f0df1ea08ba22ab88c34fbd8de6f1e0e49c224ccff063"
+    },
+    {
+      "path": "lib/domain/direct_sync.dart",
+      "sha256": "b32f24bed432899480b9129e3508c0da156789e19d29fc05d256de57abd60f7c"
+    },
+    {
+      "path": "lib/main.dart",
+      "sha256": "3c0918280333c6de01327e78584bbb89fbae523c32dfc1ab88e83e58a81bc0f2"
+    },
+    {
+      "path": "lib/presentation/app.dart",
+      "sha256": "07ed0391cafc8421b0cf84aa86042eb0e6b7a37dacd239a721f2bbe13138a3dd"
+    },
+    {
+      "path": "lib/presentation/dialogs.dart",
+      "sha256": "b71fe3addfae0fd06d78bbdb0df2b56f38d6bf6a95e94a29a59da902c7a8ee87"
+    },
+    {
+      "path": "lib/presentation/pages.dart",
+      "sha256": "e2a3f1006118d2b1432c248086ff5ec89d26964c90a4b8101c475bd58a773198"
+    },
+    {
+      "path": "lib/presentation/pages/home_transactions.dart",
+      "sha256": "742a1689ac4c762cc1c56509211d29204064dc039733cfa2096b0acc0a0f3845"
+    },
+    {
+      "path": "lib/presentation/pages/loan_dialogs.dart",
+      "sha256": "34f0e8f1d02cce9195eb774aba194c702aa92f4b953d537e790b26f66735220a"
+    },
+    {
+      "path": "lib/presentation/pages/loan_emi_calculator.dart",
+      "sha256": "956b60bc5d9e50fb17a0554773b5e42a49c58983dc11ebf770697e8f62ee205f"
+    },
+    {
+      "path": "lib/presentation/pages/loan_method_label.dart",
+      "sha256": "712e10da3046c2d8cf2cb633738b411457ba0823d02367b294da130ae52497a3"
+    },
+    {
+      "path": "lib/presentation/pages/loans_page.dart",
+      "sha256": "c653042b649b37dc381d3a0056858aa8843f5e6d7ce1c4a05113c12e63946e77"
+    },
+    {
+      "path": "lib/presentation/pages/loans_settings.dart",
+      "sha256": "75ac4d62d55c3493030b763993bd2e46e832c74df74e786cce6992e3c6f2bc10"
+    },
+    {
+      "path": "lib/presentation/pages/planning_page.dart",
+      "sha256": "ccfea70016bfbc1c84708aeead430b0c607bb4a545d667d375e9d81883242ea7"
+    },
+    {
+      "path": "lib/presentation/pages/reports_accounts.dart",
+      "sha256": "ff7b0453741207ec1859520b079bf9e796db6ebe8075bf3ca1fd473170e3dff2"
+    },
+    {
+      "path": "lib/presentation/pages/sync_page.dart",
+      "sha256": "d75a5e006db941fd20168086db401fa8321ee06178cf58a1405c2cfd3e12b67c"
+    },
+    {
+      "path": "lib/presentation/recurring_dialog.dart",
+      "sha256": "6f79edb7b3d8fa352c2b1f9465b1f4b595eb247473209455a5d08f3ed047dcfd"
+    },
+    {
+      "path": "lib/presentation/security_gate.dart",
+      "sha256": "dd77eaffe5df115a02bae8d675373d855f3ebc842639ca51da2bba11ba982626"
+    },
+    {
+      "path": "lib/presentation/security_scope.dart",
+      "sha256": "ca9a696511592b25ad93469ef8f1a8bc20fb0151b14e63dc10960e7effbc38c0"
+    },
+    {
+      "path": "lib/presentation/security_settings.dart",
+      "sha256": "5403fddea83fe18ed24c123dcf187c26c2c36ef4dcc2fd04ab96a34f3f2cc88d"
+    },
+    {
+      "path": "lib/security/database_encryption.dart",
+      "sha256": "bdcaa5d2e08966fa4d5cc2044d8b349e226347c6c9bbf1b43d4a9455dfe7b4ba"
+    },
+    {
+      "path": "lib/security/screen_capture_protection.dart",
+      "sha256": "0d468306b492ed9aa3c395ed88b38efeb7d589c594d209f74723430bfeeef162"
+    },
+    {
+      "path": "lib/security/security_controller.dart",
+      "sha256": "ac8ae0964921ae771564e3ea277ac6d6c19a9c4348fb1007a9229cc687c54986"
+    },
+    {
+      "path": "lib/security/security_crypto.dart",
+      "sha256": "fef664fd1aac56fcc4ebe19336db1a62b7d6c5c3394591025be67337f9131aed"
+    },
+    {
+      "path": "lib/security/security_store.dart",
+      "sha256": "918c2a7601603e078756994c4756e9b10820fca704ea0bb298c955b8d03b7dc5"
+    },
+    {
+      "path": "lib/sync/crypto_service.dart",
+      "sha256": "c701b7cde5623f35cc2ffc48fbd249d842d170099d0a49d22cb984770bc49936"
+    },
+    {
+      "path": "lib/sync/local_sync_service.dart",
+      "sha256": "541c3a1a28e3aec77b04c77d916b2015cf067cd45641fee32f9ec4253ddc1314"
+    },
+    {
+      "path": "lib/sync/models.dart",
+      "sha256": "a1a1071ef11e441d19ac622ae24c566160cf37d8712f84c9361cc9134adcbd83"
+    },
+    {
+      "path": "lib/sync/pairing_service.dart",
+      "sha256": "2996877c0680cad8f2dce4077b43dd7038e9f28805ff167479ef90501c5e58ae"
+    },
+    {
+      "path": "lib/sync/sync_engine.dart",
+      "sha256": "c4ccbbcfbcf3dd671cde6a17504b1fe7197a5e44b8269db6bb3b1815cfe25df9"
+    },
+    {
+      "path": "lib/sync/sync_file_service.dart",
+      "sha256": "94c700422875f18a0a96299fcc443357e196167510137596e5084da8975f88a0"
+    },
+    {
+      "path": "pubspec.lock",
+      "sha256": "c1ef8cedde147f12ca4d058c6b27d191939ef8cef263d840be6ca8c9f0bb97ef"
+    },
+    {
+      "path": "pubspec.yaml",
+      "sha256": "0fc96fcd84bd35567390eaae3e9c7a8d50011589249232ffcf526fc6980e8080"
+    },
+    {
+      "path": "windows/runner/flutter_window.cpp",
+      "sha256": "b5a11c9d703959f162fa52b140996578484d55faa74e3d4205aaa8ea4c177fbb"
+    }
+  ]
+}
