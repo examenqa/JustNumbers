@@ -12,6 +12,9 @@ final class SecurityScope extends InheritedNotifier<SecurityController> {
   static SecurityController of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<SecurityScope>()!.notifier!;
 
+  static SecurityController? maybeRead(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<SecurityScope>()?.notifier;
+
   static SecurityController read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<SecurityScope>()!.notifier!;
 }

@@ -4,12 +4,15 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../application/app_controller.dart';
 import '../../application/encrypted_backup_service.dart';
+import '../../application/reminder_coordinator.dart';
 import '../../core/loan_calculator.dart';
 import '../../core/money.dart';
 import '../../security/security_controller.dart';
 import '../app.dart';
 import '../security_settings.dart';
 import '../security_scope.dart';
+import 'category_settings.dart';
+import 'reminder_settings.dart';
 
 class LoansPage extends StatefulWidget {
   const LoansPage({super.key, required this.controller});
@@ -239,8 +242,13 @@ class ScheduleRow extends StatelessWidget {
 }
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.controller});
+  const SettingsPage({
+    super.key,
+    required this.controller,
+    required this.reminders,
+  });
   final AppController controller;
+  final ReminderCoordinator reminders;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -288,9 +296,8 @@ class _SettingsPageState extends State<SettingsPage> {
       }
     } catch (exception) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Backup failed: $exception')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Backup failed: $exception')));
       }
     } finally {
       await service?.close();
@@ -363,9 +370,15 @@ class _SettingsPageState extends State<SettingsPage> {
         const InfoBanner(
           icon: Icons.shield_outlined,
           title: 'Private by default',
-          message:
-              'JustNumbers has no account, ads, analytics, bank connection, cloud service, or remote crash reporting. Financial data remains on this device.',
+          message: 'JustNumbers has no account, ads, analytics, bank connection, cloud service, or remote crash reporting. Financial data remains on this device.',
         ),
+        const SizedBox(height: 18),
+        ReminderSettingsSection(
+          controller: widget.controller,
+          reminders: widget.reminders,
+        ),
+        const SizedBox(height: 18),
+        CategorySettingsSection(controller: widget.controller),
         const SizedBox(height: 18),
         SecuritySettingsSection(appController: widget.controller),
         const SizedBox(height: 18),

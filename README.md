@@ -15,12 +15,15 @@ A privacy-first personal finance ledger built with Flutter for Windows, Android,
 - Reducing-balance EMI, reverse-rate, duration, flat-rate, and amortization engines
 - SQLCipher encryption, local app lock, recovery key, configurable auto-lock, device authentication where available, and best-effort screen-capture protection
 - Independently recoverable encrypted backups (backup + matching recovery key), fresh-install recovery, and confirmed in-place restore with a safety backup
-- QR pairing, encrypted local-network/file sync, conflict review, device revocation, and optional nearby auto-sync while Sync is open
+- QR pairing, encrypted local-network/file sync, conflict review, device revocation, and automatic nearby sync while JustNumbers is open and unlocked on both devices
+- Optional reminders for recurring entries, loan payments and daily entry (Settings → Reminders)
+- Custom, renamed and hidden categories (Settings → Categories)
 
 ## Current limitations
 
-- Due recurring entries are prepared when the app opens or refreshes. There is no operating-system notification service while the app is fully closed.
-- Nearby automatic sync runs while the Sync screen is open; there is no always-running background service.
+- Due recurring entries are prepared when the app opens or refreshes. Android delivers reminders while the app is closed; Windows shows them only while the app is running.
+- Reminders are planned from the ledger as it was when last open on that device: up to 60 days of due dates and 30 days of daily reminders.
+- Automatic sync needs both apps open and unlocked on the same network; there is no background service.
 - Trusted-device recovery is not implemented. New v3 backups need their matching recovery key for fresh-install recovery; old v2 backups still need the original unlocked installation.
 - Windows and Android builds are verified locally. iOS requires signing and device validation on macOS.
 - Financial screens use database pages and SQL summaries; bounded-read acceptance passed at 10k/100k. Startup still examines the full sync history and is slow at 100k in instrumented debug tests. Very large full backups and initial sync can still exceed existing caps; see the performance report below.
@@ -45,6 +48,20 @@ After changing Drift tables, run `& $taskDart run build_runner build --delete-co
 Use the same SDK for every command; run native tests and builds sequentially on Windows.
 
 Windows Developer Mode must be enabled for Flutter plugins to create symlinks. Android builds additionally require the Android SDK; iOS builds require Xcode on macOS.
+
+## Android signing key
+
+Create the key **before** entering real data. Android only installs an update
+signed with the same key; changing keys means uninstalling, which erases the
+ledger on that phone.
+
+```powershell
+./tool/create_android_key.ps1
+```
+
+It writes the key to `%USERPROFILE%\JustNumbers-signing`, outside this repository,
+and the ignored `android/key.properties`. Copy both somewhere safe, then build with
+`flutter build apk --release`.
 
 ## Verify
 

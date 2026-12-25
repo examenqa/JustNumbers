@@ -288,7 +288,7 @@ class _PlanningPageState extends State<PlanningPage> {
             const SizedBox(height: 10),
             LinearProgressIndicator(
               value: (spent / item.amountMinor).clamp(0, 1),
-              color: remaining < 0 ? clay : forest,
+              color: forest,
               minHeight: 6,
               borderRadius: BorderRadius.circular(3),
             ),
@@ -397,7 +397,7 @@ class _PlanningPageState extends State<PlanningPage> {
                 months == null
                     ? 'Add a monthly contribution to estimate a completion date.'
                     : months > 1200
-                    ? 'At this contribution, the estimate is more than 100 years. Try a larger monthly amount.'
+                    ? 'At this contribution, the estimate is more than 100 years.'
                     : 'At ${money(item.monthlyContributionMinor)}/month: ${DateFormat('d MMM yyyy').format(PlanningMath.goalDate(controller.currentTime, months))} ($months contributions).',
               ),
             if (item.targetDate != null)
@@ -544,8 +544,8 @@ class _PlanDialogState extends State<_PlanDialog> {
                   decoration: const InputDecoration(
                     labelText: 'Expense category',
                   ),
-                  items: widget.controller.categories
-                      .where((c) => c.kind == 'expense')
+                  items: widget.controller
+                      .categoryChoices('expense', selectedId: category)
                       .map(
                         (c) =>
                             DropdownMenuItem(value: c.id, child: Text(c.name)),

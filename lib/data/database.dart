@@ -669,6 +669,16 @@ class AppDatabase extends _$AppDatabase {
     return row.read(count) ?? 0;
   }
 
+  Future<bool> hasPendingSyncChangesFor(String deviceId) async {
+    final row = await customSelect(
+      'SELECT EXISTS(SELECT 1 FROM sync_journal_entries WHERE local_sequence>?) AS present',
+      variables: [
+        Variable<int>((await checkpointFor(deviceId))?.localSequence ?? 0),
+      ],
+    ).getSingle();
+    return row.read<bool>('present');
+  }
+
   Future<void> revokeDevice(String deviceId) async {
     await (update(
       trustedDevices,
@@ -1203,6 +1213,117 @@ class AppDatabase extends _$AppDatabase {
             ..orderBy([(row) => OrderingTerm.asc(row.sortOrder)]))
           .get();
 
+  /// Includes hidden categories, whose names still label older entries.
+  Future<List<Category>> getAllCategories() =>
+      (select(categories)
+            ..where((row) => row.deletedAt.isNull())
+            ..orderBy([
+              (row) => OrderingTerm.asc(row.sortOrder),
+              (row) => OrderingTerm.asc(row.name),
+            ]))
+          .get();
+
+  /// Adds a category, or renames the one with [id].
+  Future<void> saveCategory({
+    String? id,
+    required String kind,
+    required String name,
+  }) => transaction(() async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.length > 80) {
+      throw const FormatException('Enter a name of up to 80 characters.');
+    }
+    if (!{'income', 'expense'}.contains(kind)) {
+      throw const FormatException('Categories are for income or expenses.');
+    }
+    final siblings = (await getAllCategories())
+        .where((row) => row.kind == kind)
+        .toList();
+    final same = siblings
+        .where(
+          (row) =>
+              row.id != id && row.name.toLowerCase() == trimmed.toLowerCase(),
+        )
+        .firstOrNull;
+    if (same != null) {
+      throw FormatException(
+        same.hidden
+            ? 'A hidden category has this name. Show it again instead.'
+            : 'This category already exists.',
+      );
+    }
+    if (id != null) {
+      final current = siblings.where((row) => row.id == id).firstOrNull;
+      if (current == null) {
+        throw const FormatException('This category no longer exists.');
+      }
+      if (current.name == trimmed) return;
+      await _saveFinancialRecord(
+        'category',
+        current.copyWith(name: trimmed).toJson(),
+      );
+      return;
+    }
+    await ensureLedgerId();
+    final device = await ensureDevice();
+    final now = DateTime.now().toUtc();
+    final last = siblings.fold(
+      -1,
+      (value, row) => row.sortOrder > value ? row.sortOrder : value,
+    );
+    await _saveFinancialRecord(
+      'category',
+      Category(
+        id: const Uuid().v4(),
+        kind: kind,
+        name: trimmed,
+        sortOrder: last + 1,
+        hidden: false,
+        status: 'active',
+        createdByDevice: device,
+        modifiedByDevice: device,
+        // Saved as revision 2. Startup merges untouched revision-1 rows that
+        // share a built-in name, which must never absorb a user's category.
+        revision: 1,
+        createdAt: now,
+        modifiedAt: now,
+        syncSchemaVersion: schemaVersion,
+        versionVectorJson: '{}',
+        contentHash: '',
+      ).toJson(),
+    );
+  });
+
+  /// Hiding keeps the category on existing entries but stops offering it.
+  Future<void> setCategoryHidden(String id, bool hidden) =>
+      transaction(() async {
+        final current = await (select(
+          categories,
+        )..where((row) => row.id.equals(id))).getSingle();
+        if (current.hidden == hidden) return;
+        if (hidden) {
+          final remaining = await getVisibleCategories(current.kind);
+          if (remaining.length <= 1) {
+            throw const FormatException('Keep at least one category visible.');
+          }
+        }
+        await _saveFinancialRecord(
+          'category',
+          current.copyWith(hidden: hidden).toJson(),
+        );
+      });
+
+  /// Whether a confirmed entry was added on, or is dated, the local [day].
+  Future<bool> hasEntryRecordedOn(DateTime day) async {
+    final start = Variable<DateTime>(DateTime(day.year, day.month, day.day));
+    final end = Variable<DateTime>(DateTime(day.year, day.month, day.day + 1));
+    final row = await customSelect(
+      "SELECT EXISTS(SELECT 1 FROM ledger_entries WHERE deleted_at IS NULL AND status='cleared' AND ((occurred_at>=? AND occurred_at<?) OR (created_at>=? AND created_at<?))) AS present",
+      variables: [start, end, start, end],
+    ).getSingle();
+    return row.read<bool>('present');
+  }
+
   Future<List<LedgerEntry>> getEntries() =>
       (select(ledgerEntries)
             ..where((row) => row.deletedAt.isNull())
@@ -1733,7 +1854,7 @@ class AppDatabase extends _$AppDatabase {
             recurringSeriesId: template.id,
           );
         }
-        due = _nextRecurringDate(due, template);
+        due = nextRecurringDate(due, template);
         created++;
       }
       if (due != template.nextDueDate) {
@@ -1742,7 +1863,7 @@ class AppDatabase extends _$AppDatabase {
     }
   });
 
-  DateTime _nextRecurringDate(DateTime date, RecurringTemplate template) {
+  static DateTime nextRecurringDate(DateTime date, RecurringTemplate template) {
     final rule = jsonDecode(template.ruleJson) as Map<String, dynamic>;
     final interval = (rule['interval'] as num?)?.toInt() ?? 1;
     if (interval < 1 || interval > 1200) {
@@ -1770,7 +1891,7 @@ class AppDatabase extends _$AppDatabase {
     return next.subtract(offset);
   }
 
-  DateTime _clampedDate(int year, int month, int day) {
+  static DateTime _clampedDate(int year, int month, int day) {
     final normalized = DateTime.utc(year, month);
     final lastDay = DateTime.utc(normalized.year, normalized.month + 1, 0).day;
     return DateTime.utc(
