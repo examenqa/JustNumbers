@@ -213,9 +213,10 @@ Future<void> showTransactionDialog(
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setLocalState) {
-        final matching = controller.categories
-            .where((item) => item.kind == kind)
-            .toList();
+        final matching = controller.categoryChoices(
+          kind,
+          selectedId: entry?.categoryId,
+        );
         return AlertDialog(
           title: Text(entry == null ? 'Add transaction' : 'Edit transaction'),
           content: SizedBox(

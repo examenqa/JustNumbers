@@ -8,6 +8,8 @@ import '../application/encrypted_backup_service.dart';
 import '../data/database.dart';
 import 'crypto_service.dart';
 import 'framed_connection.dart';
+import 'local_addresses.dart';
+import 'multicast_lock.dart';
 import 'models.dart';
 import 'sync_engine.dart';
 
@@ -77,6 +79,7 @@ final class LocalSyncService {
   RawDatagramSocket? _udp;
   Timer? _advertiseTimer;
   Timer? _pruneTimer;
+  bool _holdsMulticastLock = false;
   String? _localDeviceId;
   String? _deviceName;
 
@@ -120,6 +123,13 @@ final class LocalSyncService {
       unawaited(task.whenComplete(() => _handlers.remove(task)));
     });
     if (!discovery) return;
+    // Android drops broadcast packets unless an app holds this lock.
+    await MulticastLock.acquire();
+    if (_closed) {
+      await MulticastLock.release();
+      return;
+    }
+    _holdsMulticastLock = true;
     try {
       _udp = await RawDatagramSocket.bind(
         InternetAddress.anyIPv4,
@@ -134,10 +144,10 @@ final class LocalSyncService {
       _udp!.listen((event) => unawaited(_track(() => _handleDatagram(event))));
       _advertiseTimer = Timer.periodic(
         const Duration(seconds: 2),
-        (_) => _advertise(),
+        (_) => unawaited(_track(_advertise)),
       );
       _pruneTimer = Timer.periodic(const Duration(seconds: 5), (_) => _prune());
-      _advertise();
+      await _advertise();
     } on SocketException {
       // File sync and explicit pairing remain available if UDP is restricted.
     }
@@ -218,9 +228,8 @@ final class LocalSyncService {
     final challenge = await connection.read();
     if (challenge['kind'] != 'justnumbers-session-challenge-v1' ||
         challenge['protocolVersion'] != 1 ||
-        !DateTime.parse(
-          challenge['expiresAt'] as String,
-        ).isAfter(DateTime.now().toUtc()) ||
+        !DateTime.parse(challenge['expiresAt'] as String)
+            .isAfter(DateTime.now().toUtc()) ||
         base64Decode(challenge['ephemeralPublicKey'] as String).length != 32 ||
         base64Decode(challenge['nonce'] as String).length != 24 ||
         challenge['deviceId'] != peerDeviceId) {
@@ -281,9 +290,8 @@ final class LocalSyncService {
       'kind': 'justnumbers-session-challenge-v1',
       'protocolVersion': 1,
       'deviceId': identity.deviceId,
-      'sessionId': base64UrlEncode(
-        SecretKeyData.random(length: 18).bytes,
-      ).replaceAll('=', ''),
+      'sessionId': base64UrlEncode(SecretKeyData.random(length: 18).bytes)
+          .replaceAll('=', ''),
       'nonce': base64Encode(SecretKeyData.random(length: 24).bytes),
       'ephemeralPublicKey': base64Encode(ephemeralPublic.bytes),
       'expiresAt': DateTime.now()
@@ -301,9 +309,8 @@ final class LocalSyncService {
     });
     final received = await connection.read();
     if (received['kind'] != 'justnumbers-session-hello-v1' ||
-        !DateTime.parse(
-          unsignedChallenge['expiresAt'] as String,
-        ).isAfter(DateTime.now().toUtc()) ||
+        !DateTime.parse(unsignedChallenge['expiresAt'] as String)
+            .isAfter(DateTime.now().toUtc()) ||
         base64Decode(received['ephemeralPublicKey'] as String).length != 32) {
       throw const FormatException('Invalid local session hello.');
     }
@@ -455,7 +462,7 @@ final class LocalSyncService {
       return result;
     });
     _checkActive();
-    await onApplied?.call();
+    if (applied.applied > 0 || applied.conflicts > 0) await onApplied?.call();
     return applied;
   }
 
@@ -477,7 +484,7 @@ final class LocalSyncService {
     exchangePublicKey: base64Decode(row.exchangePublicKey),
   );
 
-  void _advertise() {
+  Future<void> _advertise() async {
     final udp = _udp;
     final server = _server;
     if (udp == null || server == null) return;
@@ -490,10 +497,21 @@ final class LocalSyncService {
         'port': server.port,
       }),
     );
+    var targets = discoveryTargets(const []);
     try {
-      udp.send(message, InternetAddress('255.255.255.255'), discoveryPort);
+      targets = discoveryTargets(await localIpv4Addresses());
     } on SocketException {
-      /* Network can disappear while advertising. */
+      // Fall back to the limited broadcast.
+    }
+    // Answer known devices directly: some routers pass broadcasts one way only.
+    targets.addAll(_devices.values.map((device) => device.address.address));
+    for (final target in targets) {
+      if (_closed) return;
+      try {
+        udp.send(message, InternetAddress(target), discoveryPort);
+      } on SocketException {
+        // This network can disappear while advertising; others may still work.
+      }
     }
   }
 
@@ -551,6 +569,10 @@ final class LocalSyncService {
     _advertiseTimer?.cancel();
     _pruneTimer?.cancel();
     _udp?.close();
+    if (_holdsMulticastLock) {
+      _holdsMulticastLock = false;
+      await MulticastLock.release();
+    }
     await _server?.close();
     await Future.wait(_connections.toList().map((c) => c.close()));
     await Future.wait(_handlers.toList());

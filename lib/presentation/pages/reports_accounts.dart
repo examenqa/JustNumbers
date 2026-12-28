@@ -215,7 +215,9 @@ class _ReportsPageState extends State<ReportsPage> {
     final exportRange = selectedRange;
     final asOf = controller.currentTime;
     final accountNames = {for (final a in controller.accounts) a.id: a.name};
-    final categoryNames = {for (final c in controller.categories) c.id: c.name};
+    final categoryNames = {
+      for (final c in controller.allCategories) c.id: c.name,
+    };
     final security = SecurityScope.read(context);
     bool active() =>
         mounted &&

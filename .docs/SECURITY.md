@@ -139,7 +139,9 @@ backup or ledger key. Store each backup's corresponding key separately and safel
   requires an explicit clipboard warning.
 
 Notification financial content is not currently implemented elsewhere in the
-product. Any future notification feature must default to generic text.
+product. Reminders use generic text by default and never include
+amounts. Turning on names stores them in the operating system's notification
+schedule, outside the encrypted ledger.
 
 ## Threat model
 

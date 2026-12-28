@@ -127,8 +127,9 @@ Device-local settings: window geometry, theme when device-specific, notification
 
 ## Service lifetime and permissions
 
-Discovery/listeners run while the Sync screen is open. Individual sessions close
-after completion, cancellation or timeout. Leaving Sync or locking closes active
+With automatic sync on, discovery/listeners run while the ledger is open and
+unlocked. With it off, they run only while the Sync screen is open. Individual sessions close
+after completion, cancellation or timeout. Locking closes active
 network connections; storage shutdown waits for tracked network tasks. Automatic
 sync is off by default. Handshake/pairing frames are limited to 16 KiB, LAN payloads
 and sync files to 16 MiB, and accepted LAN connections to four. LAN operations have
@@ -147,7 +148,8 @@ a peer, or restore the safety backup.
 
 - Live Bluetooth discovery and Wi-Fi Direct are not part of v1.
 - Background sync is not implemented. Optional nearby automatic sync is scoped
-  to the open Sync screen and is off by default.
+  to an open, unlocked ledger. It turns on after the first pairing unless a
+  choice was already made.
 - iOS/macOS runners share the Dart protocol but are not compiled on Windows.
 - SQLCipher and independently recoverable encrypted application backups are
   implemented. Safety backups are authenticated encrypted envelopes. Remaining

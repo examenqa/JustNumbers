@@ -78,16 +78,17 @@ void main() {
     expect((await f.reader.entriesPage(query: 'CAFÉ')).matchedCount, 2);
   });
 
-  test('search uses visible category and archived account fallbacks', () async {
+  test('search uses category names and archived account fallbacks', () async {
     final category = (await f.db.getVisibleCategories('expense')).first;
     await addReadEntry(f, 'purchase', categoryId: category.id);
     expect((await f.reader.entriesPage(query: category.name)).matchedCount, 1);
     await (f.db.update(f.db.categories)..where((c) => c.id.equals(category.id)))
         .write(const CategoriesCompanion(hidden: Value(true)));
-    expect((await f.reader.entriesPage(query: category.name)).matchedCount, 0);
+    // Hiding stops offering a category; existing entries keep its name.
+    expect((await f.reader.entriesPage(query: category.name)).matchedCount, 1);
     expect(
       (await f.reader.entriesPage(query: 'uncategorised')).matchedCount,
-      1,
+      0,
     );
     await (f.db.update(f.db.accounts)..where((a) => a.id.equals(f.accountId)))
         .write(const AccountsCompanion(status: Value('archived')));

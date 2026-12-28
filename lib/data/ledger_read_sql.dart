@@ -15,14 +15,14 @@ SELECT account_id,SUM(delta) AS movement FROM moves GROUP BY account_id
 ''';
   static const reportCategories = '''
 LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL
-  AND c.hidden=0 AND c.status='active' AND c.kind IN ('income','expense')
+  AND c.status='active' AND c.kind IN ('income','expense')
 ''';
   static const pageSource = '''
 FROM ledger_entries e
 LEFT JOIN accounts a ON a.id=e.account_id
   AND a.deleted_at IS NULL AND a.status='active'
 LEFT JOIN categories c ON c.id=e.category_id AND c.deleted_at IS NULL
-  AND c.hidden=0 AND c.status='active' AND c.kind IN ('income','expense')
+  AND c.status='active' AND c.kind IN ('income','expense')
 WHERE e.deleted_at IS NULL
   AND (?='all' OR e.kind=?)
   AND (?='' OR instr(jn_lower(e.description),?)>0

@@ -1,4 +1,5 @@
 import 'package:justnumbers/application/file_picker_gateway.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../security/screen_capture_protection.dart';
 import '../security/security_controller.dart';
 import '../security/security_store.dart';
 import '../security/native_session_events.dart';
+import '../application/reminder_gateway.dart';
 import 'app.dart';
 import 'security_scope.dart';
 
@@ -390,8 +392,7 @@ class _SetupLockScreenState extends State<SetupLockScreen> {
                                 final selection = await FilePickerGateway
                                     .platform
                                     .pickFiles(
-                                      dialogTitle:
-                                          'Restore an encrypted JustNumbers backup',
+                                      dialogTitle: 'Restore an encrypted JustNumbers backup',
                                       type: FileType.custom,
                                       allowedExtensions: ['jnbak'],
                                     );
@@ -1099,5 +1100,12 @@ Future<void> showResetDialog(
       ],
     ),
   );
-  if (finalAccepted == true) await controller.destructiveReset(phrase);
+  if (finalAccepted == true) {
+    await controller.destructiveReset(phrase);
+    try {
+      await ReminderGateway.platform.replaceAll(const []);
+    } catch (_) {
+      // The ledger is already gone; a leftover reminder must not hide that.
+    }
+  }
 }

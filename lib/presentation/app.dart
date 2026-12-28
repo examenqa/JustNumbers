@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../application/app_controller.dart';
+import '../application/reminder_coordinator.dart';
+import '../security/security_controller.dart';
+import '../sync/sync_session.dart';
 import 'pages.dart';
 import 'security_scope.dart';
 
@@ -220,11 +223,20 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   final scaffoldKey = GlobalKey<ScaffoldState>();
   int selected = 0;
+  late final ReminderCoordinator reminders;
+  SyncSession? sync;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    reminders = ReminderCoordinator(widget.controller);
+    final security = SecurityScope.maybeRead(context);
+    if (security?.state == SecurityState.unlocked &&
+        security?.sessionBackupKey != null) {
+      sync = SyncSession(controller: widget.controller, security: security!);
+      unawaited(sync!.resume());
+    }
   }
 
   @override
@@ -237,6 +249,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    reminders.dispose();
+    sync?.dispose();
     super.dispose();
   }
 
@@ -257,8 +271,16 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     4 => ReportsPage(controller: widget.controller),
     5 => AccountsPage(controller: widget.controller),
     6 => PlanningPage(controller: widget.controller),
-    7 => SyncPage(controller: widget.controller),
-    _ => SettingsPage(controller: widget.controller),
+    7 when sync != null => SyncPage(
+      controller: widget.controller,
+      session: sync!,
+    ),
+    7 => const EmptyState(
+      icon: Icons.sync_disabled,
+      title: 'Sync is unavailable',
+      message: 'Lock and unlock the ledger, then try again.',
+    ),
+    _ => SettingsPage(controller: widget.controller, reminders: reminders),
   };
 
   @override

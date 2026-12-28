@@ -7,189 +7,100 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../application/app_controller.dart';
-import '../../application/encrypted_backup_service.dart';
 import '../../data/database.dart';
-import '../../security/security_controller.dart';
-import '../../sync/crypto_service.dart';
 import '../../sync/local_sync_service.dart';
 import '../../sync/pairing_service.dart';
-import '../../sync/sync_engine.dart';
-import '../../sync/sync_file_service.dart';
+import '../../sync/sync_session.dart';
 import '../app.dart';
-import '../security_scope.dart';
 
 class SyncPage extends StatefulWidget {
-  const SyncPage({super.key, required this.controller});
+  const SyncPage({super.key, required this.controller, required this.session});
 
   final AppController controller;
+  final SyncSession session;
 
   @override
   State<SyncPage> createState() => _SyncPageState();
 }
 
 class _SyncPageState extends State<SyncPage> {
-  late final DeviceIdentityStore identityStore;
-  late final PairingService pairing;
-  late final SyncFileService files;
-  late final LocalSyncService local;
-  late final EncryptedBackupService backup;
-  StreamSubscription<List<NearbySyncDevice>>? nearbySubscription;
+  SyncSession get session => widget.session;
+  List<NearbySyncDevice> get nearby => session.nearby;
+  bool get busy => session.busy;
 
-  List<NearbySyncDevice> nearby = const [];
   List<TrustedDevice> devices = const [];
   List<SyncHistoryEntry> history = const [];
   List<SyncConflict> conflicts = const [];
   String deviceId = '';
   int pending = 0;
-  bool busy = false;
-  bool automaticSync = false;
-  final Map<String, DateTime> automaticSyncAttempts = {};
-  String? notice;
+  bool _wasBusy = false;
 
   @override
   void initState() {
     super.initState();
-    identityStore = const DeviceIdentityStore(OsSecretStore());
-    final security = SecurityScope.read(context);
-    bool sessionActive() =>
-        mounted &&
-        security.state == SecurityState.unlocked &&
-        identical(security.appController, widget.controller);
-    pairing = PairingService(
-      widget.controller.database,
-      identityStore,
-      isSessionActive: sessionActive,
-    );
-    backup = EncryptedBackupService(
-      database: widget.controller.database,
-      encryptionKey: security.sessionBackupKey!,
-      ledgerId: security.config!.ledgerId,
-      recoveryConfig: security.config,
-      useDatabaseLedgerId: true,
-      isSessionActive: () =>
-          security.state == SecurityState.unlocked &&
-          identical(security.appController, widget.controller),
-    );
-    files = SyncFileService(
-      database: widget.controller.database,
-      identityStore: identityStore,
-      engine: SyncEngine(widget.controller.database),
-      backupService: backup,
-      isSessionActive: sessionActive,
-    );
-    local = LocalSyncService(
-      database: widget.controller.database,
-      identityStore: identityStore,
-      backupService: backup,
-      isSessionActive: sessionActive,
-      onApplied: () async {
-        if (!sessionActive()) return;
-        await widget.controller.reload();
-        if (sessionActive()) await reload();
-      },
-    );
-    widget.controller.addSessionCloser(closeSession);
-    nearbySubscription = local.nearby.stream.listen((value) {
-      if (!mounted) return;
-      setState(() => nearby = value);
-      if (automaticSync) {
-        unawaited(syncAutomatically(value));
-      }
-    });
-    local.start(deviceName: Platform.localHostname).catchError((error) {
-      if (mounted) {
-        setState(() => notice = 'Local discovery unavailable: $error');
-      }
-    });
-    reload();
+    session.addListener(_sessionChanged);
+    widget.controller.addListener(_ledgerChanged);
+    _wasBusy = session.busy;
+    unawaited(session.start());
+    unawaited(reload());
   }
 
   @override
   void dispose() {
-    nearbySubscription?.cancel();
-    unawaited(closeSession());
-    // Closers remain registered until database shutdown: dispose may happen
-    // while an asynchronous network operation is still finishing.
+    session.removeListener(_sessionChanged);
+    widget.controller.removeListener(_ledgerChanged);
+    if (!session.automatic) unawaited(session.stop());
     super.dispose();
   }
 
-  Future<void>? _closing;
-  Future<void> closeSession() => _closing ??= _closeSession();
+  void _sessionChanged() {
+    if (!mounted) return;
+    setState(() {});
+    if (_wasBusy && !session.busy) unawaited(reload());
+    _wasBusy = session.busy;
+  }
 
-  Future<void> _closeSession() async {
-    try {
-      await Future.wait([local.close(), pairing.close(), files.close()]);
-    } finally {
-      await backup.close();
-      widget.controller.removeSessionCloser(closeSession);
-    }
+  void _ledgerChanged() {
+    if (mounted && !widget.controller.loading) unawaited(reload());
   }
 
   Future<void> reload() async {
-    final values = await Future.wait([
-      widget.controller.database.getTrustedDevices(),
-      widget.controller.database.getSyncHistory(),
-      widget.controller.database.getUnresolvedConflicts(),
-      widget.controller.database.pendingSyncChangeCount(),
-      widget.controller.database.ensureDevice(),
-      widget.controller.database.getSetting('automatic_sync_enabled'),
-    ]);
-    if (!mounted) return;
-    setState(() {
-      devices = values[0] as List<TrustedDevice>;
-      history = values[1] as List<SyncHistoryEntry>;
-      conflicts = values[2] as List<SyncConflict>;
-      pending = values[3] as int;
-      deviceId = values[4] as String;
-      automaticSync = values[5] == 'true';
-    });
-  }
-
-  Future<void> runAction(Future<String?> Function() action) async {
-    setState(() {
-      busy = true;
-      notice = null;
-    });
+    final database = widget.controller.database;
     try {
-      final message = await action();
+      final values = await widget.controller.readLedger(
+        (_) async => (
+          await database.getTrustedDevices(),
+          await database.getSyncHistory(),
+          await database.getUnresolvedConflicts(),
+          await database.pendingSyncChangeCount(),
+          await database.ensureDevice(),
+        ),
+      );
       if (!mounted) return;
-      await widget.controller.reload();
-      await reload();
-      if (mounted) setState(() => notice = message);
-    } catch (error) {
-      if (mounted) setState(() => notice = 'Sync failed: $error');
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  Future<void> setAutomaticSync(bool enabled) async {
-    setState(() => automaticSync = enabled);
-    await widget.controller.database.setSetting(
-      'automatic_sync_enabled',
-      enabled.toString(),
-    );
-    if (enabled) await syncAutomatically(nearby);
-  }
-
-  Future<void> syncAutomatically(List<NearbySyncDevice> peers) async {
-    if (!automaticSync || busy || peers.isEmpty) return;
-    final now = DateTime.now().toUtc();
-    for (final peer in peers) {
-      final previous = automaticSyncAttempts[peer.deviceId];
-      if (previous != null &&
-          now.difference(previous) < const Duration(minutes: 2)) {
-        continue;
-      }
-      automaticSyncAttempts[peer.deviceId] = now;
-      await runAction(() async {
-        final result = await local.syncWith(peer);
-        return 'Automatic sync with ${peer.displayName}: '
-            '${result.applied} applied, ${result.conflicts} conflicts.';
+      setState(() {
+        devices = values.$1;
+        history = values.$2;
+        conflicts = values.$3;
+        pending = values.$4;
+        deviceId = values.$5;
       });
-      break;
+    } catch (error) {
+      if (mounted && session.isActive()) {
+        showNotice('Sync details could not be loaded: $error');
+      }
     }
   }
+
+  void showNotice(String message) {
+    if (mounted) setState(() => session.notice = message);
+  }
+
+  Future<void> runAction(Future<String?> Function() action) =>
+      session.run(() async {
+        final message = await action();
+        if (session.isActive()) await widget.controller.reload();
+        return message;
+      });
 
   @override
   Widget build(BuildContext context) => PageBody(
@@ -199,17 +110,16 @@ class _SyncPageState extends State<SyncPage> {
         const InfoBanner(
           icon: Icons.wifi_tethering_rounded,
           title: 'Private device-to-device sync',
-          message:
-              'Records move directly between devices you approve. JustNumbers operates no server that receives your financial records; local networks can still reveal ordinary connection metadata.',
+          message: 'Records move directly between devices you approve. JustNumbers operates no server that receives your financial records; local networks can still reveal ordinary connection metadata.',
         ),
-        if (notice != null) ...[
+        if (session.notice case final notice?) ...[
           const SizedBox(height: 14),
           Material(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Text(notice!),
+              child: Text(notice),
             ),
           ),
         ],
@@ -261,7 +171,7 @@ class _SyncPageState extends State<SyncPage> {
                 onPressed: busy
                     ? null
                     : () => runAction(() async {
-                        final result = await files.chooseAndImport();
+                        final result = await session.files.chooseAndImport();
                         if (result == null) return null;
                         final backup = result.safetyBackupPath == null
                             ? ''
@@ -284,7 +194,7 @@ class _SyncPageState extends State<SyncPage> {
           title: 'Nearby on this network',
           child: nearby.isEmpty
               ? const Text(
-                  'No trusted device is advertising. Keep this screen open on both devices, or use an encrypted file.',
+                  'No trusted device found yet. Open JustNumbers on both devices and connect them to the same Wi-Fi, or use an encrypted file.',
                   style: TextStyle(color: muted),
                 )
               : Column(
@@ -299,7 +209,7 @@ class _SyncPageState extends State<SyncPage> {
                             onPressed: busy
                                 ? null
                                 : () => runAction(() async {
-                                    final result = await local.syncWith(peer);
+                                    final result = await session.syncWith(peer);
                                     return 'Local sync complete: ${result.applied} applied, ${result.conflicts} conflicts.';
                                   }),
                             icon: const Icon(Icons.sync),
@@ -327,13 +237,13 @@ class _SyncPageState extends State<SyncPage> {
           title: 'Automatic sync',
           child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            value: automaticSync,
-            onChanged: busy ? null : setAutomaticSync,
+            value: session.automatic,
+            onChanged: busy ? null : session.setAutomatic,
             title: const Text(
               'Sync automatically when a trusted device is nearby',
             ),
             subtitle: const Text(
-              'Runs while the Sync screen is open. The setting is stored locally and uses only approved devices.',
+              'Runs while JustNumbers is open and unlocked on both devices. Uses only devices you approved.',
             ),
           ),
         ),
@@ -434,7 +344,7 @@ class _SyncPageState extends State<SyncPage> {
             onPressed: busy
                 ? null
                 : () => runAction(() async {
-                    final path = await files.exportFor(device.deviceId);
+                    final path = await session.files.exportFor(device.deviceId);
                     return path == null
                         ? null
                         : 'Encrypted sync file saved to $path';
@@ -559,8 +469,8 @@ class _SyncPageState extends State<SyncPage> {
   Future<void> hostPairing() async {
     PairingHostSession? session;
     try {
-      session = await pairing.host(
-        deviceName: Platform.localHostname,
+      session = await widget.session.pairing.host(
+        deviceName: SyncSession.deviceName,
         deviceType: Platform.isAndroid ? 'android' : Platform.operatingSystem,
       );
       if (!mounted) {
@@ -621,24 +531,24 @@ class _SyncPageState extends State<SyncPage> {
         ),
       );
       await session.confirm(approved == true);
+      if (approved == true && mounted) await widget.session.paired();
       if (mounted) await reload();
     } catch (error) {
-      if (mounted) setState(() => notice = 'Pairing failed: $error');
+      showNotice('Pairing failed: $error');
     } finally {
       await session?.close();
     }
   }
 
   Future<void> scanPairing() async {
-    final encoded = await Navigator.of(
-      context,
-    ).push<String>(MaterialPageRoute(builder: (_) => const _ScannerPage()));
+    final encoded = await Navigator.of(context)
+        .push<String>(MaterialPageRoute(builder: (_) => const _ScannerPage()));
     if (encoded == null || !mounted) return;
     PairingJoinSession? session;
     try {
-      session = await pairing.join(
+      session = await widget.session.pairing.join(
         encoded,
-        deviceName: Platform.localHostname,
+        deviceName: SyncSession.deviceName,
         deviceType: Platform.isAndroid ? 'android' : Platform.operatingSystem,
       );
       if (!mounted) {
@@ -673,9 +583,10 @@ class _SyncPageState extends State<SyncPage> {
         ),
       );
       await session.confirm(approved == true);
+      if (approved == true && mounted) await widget.session.paired();
       if (mounted) await reload();
     } catch (error) {
-      if (mounted) setState(() => notice = 'Pairing failed: $error');
+      showNotice('Pairing failed: $error');
     } finally {
       await session?.close();
     }
